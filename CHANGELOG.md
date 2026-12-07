@@ -1,0 +1,15 @@
+# Changelog
+
+Formato: uma seção por versão, a mais nova em cima. Major, minor e patch como em [Como o processo muda](processo/processo.md#como-o-processo-muda).
+
+## 1.0.0 (07/12/2026)
+
+Primeira versão, extraída do `docs/processos.md` do Ninho.
+
+- Processo genérico em três fases e 15 passos, com entrada, saída, skill e portão de cada passo. O que era do Ninho (módulos, ferramentas, ADRs, etapa em casa) ficou nas adaptações do Ninho.
+- Layout padrão de `docs/`: `discovery/`, `prd.md`, `prd/`, `ddd/`, `dominio/`, `design/`, `arquitetura.md`, `infraestrutura.md`, `adr/`, `ciclos/`.
+- Modo estudo opcional por módulo.
+- Fase B com agentes: skill `conduzir-modulo` e os subagentes `contexto-do-modulo`, `redator-de-passo`, `revisor-de-portao` e `consolidador`.
+- Skills dos passos: `entrevistas-de-descoberta`, `prd`, `ddd`, `design-doc`, `adr`, `shaping`, `cards-para-agentes`, além de `processo` e `atualizar-processo`.
+- Hook de dados sensíveis: CPF, cartão e listas locais fora do Git.
+- Templates do que é copiado para o projeto: `docs/processos.md`, `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json` e o trecho do `.gitignore`.

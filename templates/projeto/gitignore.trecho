@@ -1,0 +1,3 @@
+
+# Lista local de dados sensíveis (hook do plugin processo): nunca vai para o Git
+.claude/dados-sensiveis.local.txt
