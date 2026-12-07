@@ -1,10 +1,12 @@
 {
-  "name": "luisgutobh-processo",
-  "description": "Processo de construção de software do Guto",
-  "owner": { "name": "Luis Gustavo Batista" },
+  "name": "pipedev",
+  "description": "pipedev: processo de construção de software",
+  "owner": {
+    "name": "Luis Gustavo Batista"
+  },
   "plugins": [
     {
-      "name": "processo",
+      "name": "pipedev",
       "source": "./",
       "description": "Skills de cada passo, subagentes da fase B e hook de dados sensíveis"
     }

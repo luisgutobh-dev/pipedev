@@ -1,10 +1,10 @@
-# Processo de construção
+# pipedev: processo de construção
 
 Versão 1.0.0 · mudanças em [CHANGELOG.md](../CHANGELOG.md)
 
 Como um produto de software é construído, do problema ao código e à operação. Vale para pessoas e para agentes.
 
-Cada projeto que segue o processo tem um `docs/processos.md` próprio com três coisas: a versão do processo que segue, as adaptações do projeto e a seção "Onde estamos". Antes de qualquer trabalho, o agente lê este arquivo e o do projeto (a skill `processo:processo` faz isso). **Quando os dois divergem, vale a adaptação do projeto.**
+Cada projeto que segue o processo tem um `docs/processos.md` próprio com três coisas: a versão do processo que segue, as adaptações do projeto e a seção "Onde estamos". Antes de qualquer trabalho, o agente lê este arquivo e o do projeto (a skill `pipedev:processo` faz isso). **Quando os dois divergem, vale a adaptação do projeto.**
 
 **Princípio:** quanto mais cedo no processo, mais a decisão é humana (o quê, por quê, limites). Quanto mais tarde, mais o agente executa, dentro dos trilhos definidos antes.
 
@@ -82,7 +82,7 @@ O portão é o que precisa ser verdade para avançar ao passo seguinte. Toda sa�
 | 14. Operação | Módulo no ar | SLOs, runbook, postmortems | `adr` (quando um incidente gera decisão) | Contínuo |
 | 15. Medição | Um mês de uso | Relatório de impacto do módulo | | Decide: próximo módulo (5) ou volta ao problema (1) |
 
-As skills da tabela vêm deste plugin e são chamadas com o prefixo `processo:` (por exemplo, `/processo:prd`).
+As skills da tabela vêm deste plugin e são chamadas com o prefixo `pipedev:` (por exemplo, `/pipedev:prd`).
 
 ### O que corre junto com todos os passos
 
@@ -265,4 +265,4 @@ Os passos 5 a 9 de cada módulo são repetitivos o bastante para agentes. A regr
    - **major:** um passo, um portão ou o lugar de um artefato muda de sentido, e os projetos precisam se adaptar;
    - **minor:** passo, skill, agente ou regra nova que não quebra o que existe;
    - **patch:** texto, exemplo, correção.
-4. No projeto, `/processo:atualizar-processo` compara a versão registrada com a nova e abre o PR de adaptação. A adaptação local que virou regra do processo sai do `docs/processos.md` do projeto.
+4. No projeto, `/pipedev:atualizar-processo` compara a versão registrada com a nova e abre o PR de adaptação. A adaptação local que virou regra do processo sai do `docs/processos.md` do projeto.

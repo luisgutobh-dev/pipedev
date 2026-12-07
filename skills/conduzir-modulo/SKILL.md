@@ -56,4 +56,4 @@ O apetite é do mantenedor: pergunte antes de chamar o redator e não sugira um 
 
 ## No fim do módulo
 
-Quando o portão 9 for aprovado, diga que o próximo passo é o 11 (cards, com `/processo:cards-para-agentes`) e pergunte se houve algo no processo que não funcionou. Se houve, registre nas adaptações do projeto e sugira o PR no repositório do processo.
+Quando o portão 9 for aprovado, diga que o próximo passo é o 11 (cards, com `/pipedev:cards-para-agentes`) e pergunte se houve algo no processo que não funcionou. Se houve, registre nas adaptações do projeto e sugira o PR no repositório do processo.

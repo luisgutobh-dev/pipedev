@@ -1,9 +1,19 @@
 {
-  "name": "processo",
-  "displayName": "Processo de construção",
+  "name": "pipedev",
+  "displayName": "pipedev",
   "version": "1.0.0",
-  "description": "Processo de construção de software do problema à operação: skills de cada passo, subagentes da fase B e hook de dados sensíveis",
-  "author": { "name": "Luis Gustavo Batista" },
-  "repository": "https://github.com/luisgutobh-dev/processo-de-construcao",
-  "keywords": ["processo", "prd", "ddd", "adr", "shape-up", "agentes"]
+  "description": "pipedev, o processo de construção de software do problema à operação: skills de cada passo, subagentes da fase B e hook de dados sensíveis",
+  "author": {
+    "name": "Luis Gustavo Batista"
+  },
+  "repository": "https://github.com/luisgutobh-dev/pipedev",
+  "keywords": [
+    "pipedev",
+    "processo",
+    "prd",
+    "ddd",
+    "adr",
+    "shape-up",
+    "agentes"
+  ]
 }

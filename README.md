@@ -1,6 +1,6 @@
-# Processo de construção
+# pipedev
 
-O jeito de construir software do problema à operação, separado de qualquer projeto: o [processo](processo/processo.md) em si, as skills de cada passo, os subagentes da fase B e um hook que barra dados pessoais reais. Tudo isso é distribuído como um plugin do Claude Code, e cada projeto o usa por referência.
+O pipedev é o processo de construção de software do problema à operação, separado de qualquer projeto: o [processo](processo/processo.md) em si, as skills de cada passo, os subagentes da fase B e um hook que barra dados pessoais reais. Tudo isso é distribuído como um plugin do Claude Code, e cada projeto o usa por referência.
 
 O primeiro projeto que segue o processo é o [Ninho](https://github.com/luisgutobh-dev/ninho).
 
@@ -9,7 +9,7 @@ O primeiro projeto que segue o processo é o [Ninho](https://github.com/luisguto
 | | Onde mora | Como chega ao projeto |
 | --- | --- | --- |
 | Processo, skills, subagentes e hook | Este repositório | Por referência, como plugin. Uma melhoria aqui chega a todos os projetos quando o plugin é atualizado |
-| `docs/processos.md` (módulos, adaptações, onde estamos), `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json` | [`templates/projeto/`](templates/projeto/) | Por cópia, uma vez. Depois disso o arquivo é do projeto. `/processo:atualizar-processo` traz as mudanças de versões novas |
+| `docs/processos.md` (módulos, adaptações, onde estamos), `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json` | [`templates/projeto/`](templates/projeto/) | Por cópia, uma vez. Depois disso o arquivo é do projeto. `/pipedev:atualizar-processo` traz as mudanças de versões novas |
 | Contexto, stack, ADRs, documentos do produto | O projeto | Não sai de lá |
 
 ## O plugin
@@ -26,13 +26,13 @@ O primeiro projeto que segue o processo é o [Ninho](https://github.com/luisguto
 | Subagente | `consolidador` | Atualiza os documentos compartilhados e "Onde estamos" |
 | Hook | `verificar_dados_sensiveis.py` | Barra dado pessoal real antes de um arquivo ser escrito ou commitado |
 
-Todas as skills são chamadas com o prefixo do plugin, por exemplo `/processo:conduzir-modulo rotina`.
+Todas as skills são chamadas com o prefixo do plugin, por exemplo `/pipedev:conduzir-modulo rotina`.
 
 ## Usar num projeto
 
 1. Copie os arquivos de [`templates/projeto/`](templates/projeto/) para o projeto e preencha os `<>`. Acrescente o trecho de `gitignore.trecho` ao `.gitignore`.
 2. O `.claude/settings.json` registra este repositório como marketplace e habilita o plugin para quem abrir o projeto. Na primeira vez, o Claude Code pede para confiar na pasta e para instalar o plugin.
-3. Para instalar à mão: `/plugin marketplace add luisgutobh-dev/processo-de-construcao` e depois `/plugin install processo@luisgutobh-processo`.
+3. Para instalar à mão: `/plugin marketplace add luisgutobh-dev/pipedev` e depois `/plugin install pipedev@pipedev`.
 
 Para testar uma mudança no plugin antes de publicá-la: `claude --plugin-dir /caminho/deste/repositorio`.
 

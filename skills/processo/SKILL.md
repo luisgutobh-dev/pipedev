@@ -7,7 +7,7 @@ description: O processo de construção (fases, passos, portões, artefatos e ag
 
 1. Leia o processo genérico em `${CLAUDE_PLUGIN_ROOT}/processo/processo.md`.
 2. Leia o `docs/processos.md` do projeto: a versão do processo que ele segue, as adaptações e "Onde estamos". **A adaptação do projeto vale sobre o processo genérico.**
-3. Compare a versão do projeto com a do plugin (`version` em `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`). Se o projeto estiver atrás, diga numa linha e sugira `/processo:atualizar-processo`, sem parar o trabalho.
+3. Compare a versão do projeto com a do plugin (`version` em `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`). Se o projeto estiver atrás, diga numa linha e sugira `/pipedev:atualizar-processo`, sem parar o trabalho.
 4. Antes de agir, situe o pedido: em que passo e de que módulo ele está, qual skill do passo usar e qual portão precisa ser verdade antes de avançar.
 5. Se o pedido pular um portão (por exemplo, código antes do pitch aprovado), diga qual portão falta e pergunte se o mantenedor quer seguir mesmo assim.
 

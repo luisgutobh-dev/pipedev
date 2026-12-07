@@ -4,7 +4,7 @@ Formato: uma seção por versão, a mais nova em cima. Major, minor e patch como
 
 ## 1.0.0 (07/12/2026)
 
-Primeira versão, extraída do `docs/processos.md` do Ninho.
+Primeira versão do pipedev, extraída do `docs/processos.md` do Ninho.
 
 - Processo genérico em três fases e 15 passos, com entrada, saída, skill e portão de cada passo. O que era do Ninho (módulos, ferramentas, ADRs, etapa em casa) ficou nas adaptações do Ninho.
 - Layout padrão de `docs/`: `discovery/`, `prd.md`, `prd/`, `ddd/`, `dominio/`, `design/`, `arquitetura.md`, `infraestrutura.md`, `adr/`, `ciclos/`.

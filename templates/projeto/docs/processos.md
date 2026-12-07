@@ -1,8 +1,8 @@
 # Processo de construção do <projeto>
 
-Processo: [processo de construção](https://github.com/luisgutobh-dev/processo-de-construcao/blob/main/processo/processo.md) · versão <x.y.z>
+Processo: [pipedev](https://github.com/luisgutobh-dev/pipedev/blob/main/processo/processo.md) · versão <x.y.z>
 
-O <projeto> segue o processo de construção. Os passos, os portões, as skills e os agentes estão lá; este arquivo guarda só o que é do <projeto>: os módulos, as adaptações e onde estamos. **Quando os dois divergem, vale a adaptação daqui.** Antes de qualquer trabalho, o agente lê os dois (skill `processo:processo`).
+O <projeto> segue o pipedev, o processo de construção. Os passos, os portões, as skills e os agentes estão lá; este arquivo guarda só o que é do <projeto>: os módulos, as adaptações e onde estamos. **Quando os dois divergem, vale a adaptação daqui.** Antes de qualquer trabalho, o agente lê os dois (skill `pipedev:processo`).
 
 ## Módulos
 
