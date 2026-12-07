@@ -11,5 +11,5 @@ Primeira versão do pipedev, extraída do `docs/processos.md` do Ninho.
 - Modo estudo opcional por módulo.
 - Fase B com agentes: skill `conduzir-modulo` e os subagentes `contexto-do-modulo`, `redator-de-passo`, `revisor-de-portao` e `consolidador`.
 - Skills dos passos: `entrevistas-de-descoberta`, `prd`, `ddd`, `design-doc`, `adr`, `shaping`, `cards-para-agentes`, além de `processo` e `atualizar-processo`.
-- Hook de dados sensíveis: CPF, cartão e listas locais fora do Git.
+- Hook de dados sensíveis: CPF, cartão (formatos impressos que passam no Luhn) e listas fora do Git (arquivo do projeto, arquivo do usuário ou a variável `PIPEDEV_DADOS_SENSIVEIS`).
 - Templates do que é copiado para o projeto: `docs/processos.md`, `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json` e o trecho do `.gitignore`.

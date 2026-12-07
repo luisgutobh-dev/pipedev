@@ -18,7 +18,9 @@ O que conta como dado sensível:
   - cada linha das listas locais, que nunca vão para o Git:
       <projeto>/.claude/dados-sensiveis.local.txt
       ~/.claude/dados-sensiveis.txt
-    Linha vazia ou começando com # é ignorada. Linha começando com "re:" é
+    e a variável de ambiente PIPEDEV_DADOS_SENSIVEIS, com os itens separados
+    por ";" (para sessões na nuvem, onde o arquivo local não existe).
+    Item vazio ou começando com # é ignorado. Linha começando com "re:" é
     uma expressão regular. As outras são texto literal, comparado sem
     diferenciar maiúsculas nem acentos e só como palavra inteira.
 """
@@ -32,9 +34,14 @@ import unicodedata
 
 LISTA_PROJETO = os.path.join(".claude", "dados-sensiveis.local.txt")
 LISTA_USUARIO = os.path.join(os.path.expanduser("~"), ".claude", "dados-sensiveis.txt")
+VARIAVEL = "PIPEDEV_DADOS_SENSIVEIS"
 
 CPF = re.compile(r"(?<!\d)\d{3}\.\d{3}\.\d{3}-\d{2}(?!\d)")
-CARTAO = re.compile(r"(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)")
+# Contínuo (13 a 19 dígitos) ou nos formatos impressos 4-4-4-4(+3) e 4-6-5 (Amex).
+# Os limites recusam dígito ou hífen colado, para não pegar coordenadas de SVG.
+CARTAO = re.compile(
+    r"(?<![\d-])(?:\d{13,19}|\d{4}([ -])\d{4}\1\d{4}\1\d{4}(?:\1\d{3})?|\d{4}([ -])\d{6}\2\d{5})(?![\d-])"
+)
 
 
 def sem_acento(texto):
@@ -72,19 +79,29 @@ def luhn_valido(texto):
     return soma % 10 == 0
 
 
-def carregar_lista(projeto):
-    regras = []
+def fontes_da_lista(projeto):
+    """Devolve (nome da fonte, linhas) das listas locais e da variável de ambiente."""
+    fontes = []
     for caminho in (os.path.join(projeto, LISTA_PROJETO), LISTA_USUARIO):
         try:
             with open(caminho, encoding="utf-8") as f:
-                linhas = f.read().splitlines()
+                fontes.append(("lista local", f.read().splitlines()))
         except OSError:
             continue
+    variavel = os.environ.get(VARIAVEL, "")
+    if variavel.strip():
+        fontes.append((VARIAVEL, variavel.split(";")))
+    return fontes
+
+
+def carregar_lista(projeto):
+    regras = []
+    for fonte, linhas in fontes_da_lista(projeto):
         for numero, linha in enumerate(linhas, 1):
             linha = linha.strip()
             if not linha or linha.startswith("#"):
                 continue
-            origem = "lista local, linha %d" % numero
+            origem = "%s, item %d" % (fonte, numero)
             if linha.startswith("re:"):
                 try:
                     regras.append((re.compile(linha[3:], re.IGNORECASE), origem, False))
@@ -174,7 +191,7 @@ def relatar(achados_por_lugar):
     for lugar, achados in achados_por_lugar.items():
         for tipo, amostra in achados:
             print("- %s: %s (%s)" % (lugar, tipo, amostra), file=sys.stderr)
-    print("Se for falso positivo, ajuste a lista local de dados sensíveis.", file=sys.stderr)
+    print("Se for falso positivo, ajuste a lista de dados sensíveis.", file=sys.stderr)
 
 
 def modo_hook():

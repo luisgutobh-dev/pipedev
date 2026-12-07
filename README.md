@@ -42,9 +42,12 @@ Antes de o Claude escrever ou editar um arquivo do projeto, e antes de um `git c
 
 - CPF com dígitos verificadores válidos;
 - número de cartão que passa no algoritmo de Luhn;
-- cada linha das listas locais, que nunca vão para o Git: `.claude/dados-sensiveis.local.txt` no projeto e `~/.claude/dados-sensiveis.txt` para todos os projetos.
+- cada item das listas de dados sensíveis, que nunca vão para o Git:
+  - `.claude/dados-sensiveis.local.txt` no projeto (ignorado pelo `.gitignore`);
+  - `~/.claude/dados-sensiveis.txt`, para todos os projetos da máquina;
+  - a variável de ambiente `PIPEDEV_DADOS_SENSIVEIS`, com os itens separados por `;`. É a opção para sessões do Claude Code na nuvem, que clonam o repositório do zero e não têm o arquivo local: configure a variável no ambiente da sessão.
 
-Nas listas, cada linha é um texto (comparado sem diferenciar maiúsculas nem acentos, só como palavra inteira) ou, começando com `re:`, uma expressão regular. Linhas com `#` são comentários. Exemplo:
+Nas listas, cada item é um texto (comparado sem diferenciar maiúsculas nem acentos, só como palavra inteira) ou, começando com `re:`, uma expressão regular. Linhas com `#` são comentários. Exemplo:
 
 ```text
 # nomes reais
@@ -55,7 +58,7 @@ re:conta\s+final\s+\d{4}
 
 Achou algo: a ação é bloqueada e o Claude recebe o arquivo e o tipo do achado, com o valor mascarado.
 
-O hook precisa de `python3` no PATH. Para barrar também os commits feitos por pessoas, use o mesmo script como pre-commit do git:
+O hook roda pelo `bash` e usa o primeiro Python 3 que achar (`python3`, `python` ou o lançador `py` do Windows). Sem Python 3, ele avisa e deixa passar. No Windows, o Claude Code precisa do Git Bash. Para barrar também os commits feitos por pessoas, use o mesmo script como pre-commit do git:
 
 ```sh
 # .git/hooks/pre-commit
