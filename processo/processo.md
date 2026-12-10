@@ -86,7 +86,7 @@ As skills da tabela vêm deste plugin e são chamadas com o prefixo `pipedev:` (
 
 ### O que corre junto com todos os passos
 
-- **Revisão por PR:** todo artefato de `docs/` (inclusive as fontes dos protótipos) muda só por pull request, com issue antes. O PR é o momento de revisão do mantenedor.
+- **Revisão por PR:** todo artefato de `docs/` (inclusive as fontes dos protótipos) muda só por pull request, com issue antes. O PR é o momento de revisão do mantenedor. O corpo do PR liga a issue com a palavra-chave em inglês (`Closes #N`), para o GitHub fechá-la no merge; "Fecha #N" não fecha.
 - **Aprendizados:** lições não entram nos documentos de modelo. Cada projeto diz onde elas ficam.
 - **Modo estudo (opcional):** quando um módulo está em modo estudo, o mantenedor escreve o artefato e o agente pergunta e corrige, sem dar a resposta pronta. A sessão acontece antes ou durante o passo, nunca no lugar dele. O projeto diz, por módulo, se o modo é estudo ou produção.
 - **Consolidação:** quando um passo posterior muda uma decisão anterior, o documento anterior é atualizado no mesmo PR (por exemplo, um protótipo que muda um requisito atualiza o PRD).

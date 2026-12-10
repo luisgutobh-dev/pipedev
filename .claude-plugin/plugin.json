@@ -1,7 +1,7 @@
 {
   "name": "pipedev",
   "displayName": "pipedev",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "pipedev, o processo de construção de software do problema à operação: skills de cada passo, subagentes da fase B e hook de dados sensíveis",
   "author": {
     "name": "Luis Gustavo Batista"
