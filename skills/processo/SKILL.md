@@ -13,7 +13,7 @@ description: O processo de construção (fases, passos, portões, artefatos e ag
 
 Regras que valem em todo passo:
 
-- Toda mudança em `docs/` entra por pull request, com issue antes.
+- Toda mudança em `docs/` entra por pull request, com issue antes. O corpo do PR liga a issue com a palavra-chave em inglês (`Closes #N`), para o GitHub fechá-la no merge; "Fecha #N" não fecha.
 - Nenhum dado pessoal real no repositório. Exemplos sempre fictícios.
 - Decisão que alguém pode questionar vira ADR.
 - Quando um passo muda uma decisão anterior, o documento anterior é atualizado no mesmo PR.

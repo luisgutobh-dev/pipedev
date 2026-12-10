@@ -2,6 +2,10 @@
 
 Formato: uma seção por versão, a mais nova em cima. Major, minor e patch como em [Como o processo muda](processo/processo.md#como-o-processo-muda).
 
+## 1.1.0 (10/12/2026)
+
+- Regra nova: o PR liga a issue com `Closes #N`, em inglês, para o GitHub fechá-la no merge ("Fecha #N" não fecha). Está em "O que corre junto com todos os passos", na skill `processo` e no template do `AGENTS.md`. Veio do Ninho, onde as issues #56 e #64 ficaram abertas depois dos PRs que as entregaram.
+
 ## 1.0.0 (07/12/2026)
 
 Primeira versão do pipedev, extraída do `docs/processos.md` do Ninho.
