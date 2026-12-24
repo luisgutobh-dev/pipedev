@@ -2,11 +2,21 @@
 
 Formato: uma seção por versão, a mais nova em cima. Major, minor e patch como em [Como o processo muda](processo/processo.md#como-o-processo-muda).
 
+## 2.0.0 (24/12/2026)
+
+Major: muda a numeração dos passos, e os projetos precisam se adaptar.
+
+- O passo 10 (Fundação) saiu da fase B. Ele aparecia como pulado em todos os módulos menos o primeiro, e no primeiro se misturava com o desenvolvimento do módulo.
+- A fundação virou um **escopo obrigatório do pitch do primeiro ciclo do primeiro módulo** (passo 9), com a mesma lista de itens e o mesmo critério de término. Ela conta no apetite, é quebrada nos primeiros cards e aparece no hill chart. O walking skeleton é a primeira fatia do próprio módulo.
+- Os passos seguintes foram renumerados: 10 Cards, 11 Ciclo de cada card, 12 Lançamento, 13 Operação e 14 Medição. A fase B fica igual para todos os módulos (passos 5 a 11).
+- Skills: `shaping` trata a fundação como escopo do primeiro módulo (não mais como pré-requisito) e `conduzir-modulo` aponta para o passo 10 (cards) depois do portão 9.
+- Adaptação nos projetos: renumerar o "Onde estamos" e as referências a passos 10 a 15 em `docs/processos.md`, e mover para o pitch do primeiro módulo o que estava em "Passo 10" nas adaptações.
+
 ## 1.0.0 (07/12/2026)
 
 Primeira versão do pipedev, extraída do `docs/processos.md` do Ninho.
 
-- Processo genérico em três fases e 15 passos, com entrada, saída, skill e portão de cada passo. O que era do Ninho (módulos, ferramentas, ADRs, etapa em casa) ficou nas adaptações do Ninho.
+- Processo genérico em três fases e 15 passos (14 a partir da 2.0.0), com entrada, saída, skill e portão de cada passo. O que era do Ninho (módulos, ferramentas, ADRs, etapa em casa) ficou nas adaptações do Ninho.
 - Layout padrão de `docs/`: `discovery/`, `prd.md`, `prd/`, `ddd/`, `dominio/`, `design/`, `arquitetura.md`, `infraestrutura.md`, `adr/`, `ciclos/`.
 - Modo estudo opcional por módulo.
 - Fase B com agentes: skill `conduzir-modulo` e os subagentes `contexto-do-modulo`, `redator-de-passo`, `revisor-de-portao` e `consolidador`.
