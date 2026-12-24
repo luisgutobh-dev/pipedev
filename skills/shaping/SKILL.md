@@ -24,7 +24,8 @@ Se o projeto já tiver um formato de planejamento, ele vale mais que este. Use e
 ## 1. Antes de começar
 
 1. Leia o PRD (geral e do módulo), o design doc, os ADRs e o roadmap. O shaping não inventa requisito: ele escolhe e corta entre os que já existem, citando os IDs (`RF-<X>-NN`, `RNF-<X>-NN`).
-2. Confira o que precisa estar pronto antes: decisões que o design doc marca como "antes da etapa N", ADRs pendentes, fundação técnica (CI, testes, fitness functions, login). O que faltar vira pré-requisito explícito no pitch ou um spike.
+2. Confira o que precisa estar pronto antes: decisões que o design doc marca como "antes da etapa N" e ADRs pendentes. O que faltar vira pré-requisito explícito no pitch ou um spike.
+   - **Primeiro ciclo do primeiro módulo:** a fundação (CI, testes, fitness functions, observabilidade, flags, ambientes, infraestrutura base por código e controles de custo; lista completa no processo, seção "Escopo de fundação") não é pré-requisito: é um escopo obrigatório do pitch, o primeiro, e conta no apetite. Nos módulos seguintes ela já existe.
 3. **Pergunte o apetite a quem decide.** O apetite é uma decisão de valor, não uma estimativa técnica. Não o defina sozinho. Se ninguém respondeu, entregue o pitch com o apetite em aberto e duas opções de corte (por exemplo, "2 semanas: só X" e "6 semanas: X, Y e Z"), e pare antes dos cards.
 4. Pergunte a capacidade real: quantas horas por semana a pessoa tem, e quanto disso vai para revisão. Com IA gerando código, **o gargalo é revisar e validar**, então o ciclo se mede pelo tempo de revisão e teste de quem mantém o projeto.
 
@@ -49,9 +50,9 @@ Se o projeto já tiver um formato de planejamento, ele vale mais que este. Use e
 2. **Story map:** monte a jornada a partir dos fluxos do design doc e dos requisitos do PRD. Marque a linha de corte do apetite.
 3. **Solução no nível de shaping:** elementos e fluxo, com referência às seções do design doc que já descrevem a solução.
 4. **Rabbit holes e no-gos:** liste e trate cada rabbit hole.
-5. **Escopos:** walking skeleton primeiro, depois os escopos por incerteza decrescente. Para cada um: nome, requisitos cobertos, o que mostra funcionando, e uma estimativa de quantos cards terá.
+5. **Escopos:** no primeiro módulo, o escopo de fundação vem antes de tudo; depois o walking skeleton (que no primeiro módulo é a primeira fatia do próprio módulo), e então os escopos por incerteza decrescente. Para cada um: nome, requisitos cobertos, o que mostra funcionando, e uma estimativa de quantos cards terá.
 6. **Spikes:** as perguntas técnicas abertas, com prazo e o que muda com a resposta.
-7. **Pré-requisitos:** fundação, ADRs, decisões pendentes, com dono e prazo.
+7. **Pré-requisitos:** ADRs e decisões pendentes, com dono e prazo.
 8. **Conferir o apetite:** some os cards estimados e compare com o ritmo (cards revisados por semana). Se não cabe, volte ao passo 2 e corte. Registre o que foi cortado e para onde foi.
 9. **Revisão:** entregue o pitch a quem decide. Só depois de aprovado, gere os cards com `cards-para-agentes`.
 10. Siga o fluxo do projeto para documentos (issue, branch, PR). Se nada estiver definido, entregue o pitch por PR em `docs/planejamento/`.

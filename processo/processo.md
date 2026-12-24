@@ -24,9 +24,9 @@ O processo tem três fases. A fase A acontece uma vez para o produto inteiro. A 
 
 **A. Produto (uma vez):** 1 Problema e evidência › 2 PRD geral › 3 DDD estratégico › 4 Design system e protótipos
 
-**B. Cada módulo:** 5 PRD do módulo › 6 Domínio do módulo › 7 Design doc › 8 ADRs › 9 Shaping › 10 Fundação (só no primeiro módulo) › 11 Cards › 12 Ciclo de cada card
+**B. Cada módulo:** 5 PRD do módulo › 6 Domínio do módulo › 7 Design doc › 8 ADRs › 9 Shaping › 10 Cards › 11 Ciclo de cada card
 
-**C. Cada lançamento:** 13 Lançamento › 14 Operação › 15 Medição › volta ao 1 ou ao 5
+**C. Cada lançamento:** 12 Lançamento › 13 Operação › 14 Medição › volta ao 1 ou ao 5
 
 ```mermaid
 flowchart TD
@@ -43,21 +43,20 @@ flowchart TD
         P6 --> P7[7. Design doc]
         P7 --> P8[8. ADRs]
         P8 --> P9[9. Shaping: apetite e pitch]
-        P9 --> P10[10. Fundação e walking skeleton<br/>só no primeiro módulo]
-        P10 --> P11[11. Cards]
-        P11 --> P12[12. Ciclo de cada card]
-        P12 -->|próximo card| P11
+        P9 --> P10[10. Cards<br/>no primeiro módulo, começa pela fundação]
+        P10 --> P11[11. Ciclo de cada card]
+        P11 -->|próximo card| P10
     end
 
     subgraph C["C. Cada lançamento"]
-        P13[13. Lançamento] --> P14[14. Operação]
-        P14 --> P15[15. Medição]
+        P12[12. Lançamento] --> P13[13. Operação]
+        P13 --> P14[14. Medição]
     end
 
     P4 --> P5
-    P12 --> P13
-    P15 -->|módulo sem uso| P1
-    P15 -->|próximo módulo| P5
+    P11 --> P12
+    P14 -->|módulo sem uso| P1
+    P14 -->|próximo módulo| P5
 ```
 
 ### Resumo: entrada, saída, skill e portão
@@ -74,13 +73,12 @@ O portão é o que precisa ser verdade para avançar ao passo seguinte. Toda sa�
 | 6. Domínio do módulo | PRD do módulo | Event storming, BC Canvas, glossário e mapa de contextos em `docs/dominio/` | `ddd` (event storming, canvas, glossário, mapa de contextos) | Agregados, eventos e invariantes nomeados na linguagem do glossário |
 | 7. Design doc | PRD do módulo, domínio | `docs/design/<modulo>-design-doc.md`; contêineres novos em `docs/arquitetura.md`; peças do módulo em `docs/infraestrutura.md` | `design-doc` | C4 (níveis 2 e 3 do módulo em diagrama), fluxos e cada RNF com uma decisão ou um ADR pendente; perguntas técnicas respondidas; desenho de infraestrutura atualizado |
 | 8. ADRs | Decisões pendentes do design doc | `docs/adr/NNNN-*.md` | `adr` | Os ADRs que bloqueiam o primeiro ciclo estão aceitos |
-| 9. Shaping | PRD do módulo, design doc, ADRs, `docs/infraestrutura.md` | Pitch do ciclo (apetite, story map, escopos, spikes, infraestrutura nova do módulo) em `docs/ciclos/` | `shaping` | Apetite definido pelo mantenedor e pitch aprovado, com a infraestrutura nova listada |
-| 10. Fundação | ADRs de base, pitch, `docs/infraestrutura.md` | CI, fitness functions, infraestrutura base por código, controles de custo, walking skeleton no ar | `cards-para-agentes` (cards da fundação) | Deploy automático a cada merge, sensores verdes, alertas de custo ligados, fatia mínima de ponta a ponta funcionando |
-| 11. Cards | Pitch, escopos | Issues, uma por fatia vertical | `cards-para-agentes` | Card com IDs de requisito, Dado/Quando/Então e o que não fazer; coluna "Pronto para o agente" |
-| 12. Ciclo de cada card | Card pronto | PR com testes, merge, deploy atrás de flag | (skills do projeto em `.claude/skills/`) | Sensores verdes, revisão humana e Definition of Done |
-| 13. Lançamento | Módulo completo | Checklist e release notes | | Checklist cumprido |
-| 14. Operação | Módulo no ar | SLOs, runbook, postmortems | `adr` (quando um incidente gera decisão) | Contínuo |
-| 15. Medição | Um mês de uso | Relatório de impacto do módulo | | Decide: próximo módulo (5) ou volta ao problema (1) |
+| 9. Shaping | PRD do módulo, design doc, ADRs, `docs/infraestrutura.md` | Pitch do ciclo (apetite, story map, escopos, spikes, infraestrutura nova do módulo; no primeiro módulo, também o escopo de fundação) em `docs/ciclos/` | `shaping` | Apetite definido pelo mantenedor e pitch aprovado, com a infraestrutura nova listada e, no primeiro módulo, o escopo de fundação |
+| 10. Cards | Pitch, escopos | Issues, uma por fatia vertical | `cards-para-agentes` | Card com IDs de requisito, Dado/Quando/Então e o que não fazer; coluna "Pronto para o agente" |
+| 11. Ciclo de cada card | Card pronto | PR com testes, merge, deploy atrás de flag | (skills do projeto em `.claude/skills/`) | Sensores verdes, revisão humana e Definition of Done |
+| 12. Lançamento | Módulo completo | Checklist e release notes | | Checklist cumprido |
+| 13. Operação | Módulo no ar | SLOs, runbook, postmortems | `adr` (quando um incidente gera decisão) | Contínuo |
+| 14. Medição | Um mês de uso | Relatório de impacto do módulo | | Decide: próximo módulo (5) ou volta ao problema (1) |
 
 As skills da tabela vêm deste plugin e são chamadas com o prefixo `pipedev:` (por exemplo, `/pipedev:prd`).
 
@@ -127,7 +125,7 @@ As skills da tabela vêm deste plugin e são chamadas com o prefixo `pipedev:` (
 
 - **O quê:** design system (tokens, componentes, escrita) e um protótipo clicável de cada fluxo principal, mostrado para quem vai usar antes de qualquer arquitetura.
 - **IA:** gera os protótipos a partir dos prompts de cada fluxo, na ferramenta de design que o projeto usa.
-- **Saída:** `docs/design/README.md` e as fontes dos protótipos em `docs/design/prototipos/`. O protótipo não vira código: é referência de fluxo e de tela, e o código nasce do zero no passo 12.
+- **Saída:** `docs/design/README.md` e as fontes dos protótipos em `docs/design/prototipos/`. O protótipo não vira código: é referência de fluxo e de tela, e o código nasce do zero no passo 11.
 - **Portão:** cada fluxo aprovado pelo mantenedor; suposições registradas; o que mudou entra no PRD.
 
 ## Fase B. Cada módulo
@@ -172,9 +170,10 @@ Os passos 5 a 9 são conduzidos pela skill `conduzir-modulo` com os subagentes d
 - **Skill:** `shaping`.
 - **Saída:** pitch em `docs/ciclos/<modulo>-ciclo-N.md`.
 - **Infraestrutura do módulo:** o pitch lista as peças da seção do módulo em `docs/infraestrutura.md` que ainda não existem (por exemplo, uma fila nova, um bucket, um banco de documentos). Cada uma vira um escopo de infraestrutura, provisionado por código antes da primeira fatia que depende dela, e o tempo dela conta no apetite.
-- **Portão:** apetite decidido e pitch aprovado, com a infraestrutura nova do módulo listada. O apetite manda no escopo, não o contrário.
+- **Fundação (só no primeiro módulo):** o pitch do primeiro ciclo do primeiro módulo tem um escopo obrigatório de fundação, descrito abaixo, e ele conta no apetite. O walking skeleton é a primeira fatia do próprio módulo, não uma tela descartável. Nos módulos seguintes, a fundação já existe e não aparece.
+- **Portão:** apetite decidido e pitch aprovado, com a infraestrutura nova do módulo listada e, no primeiro módulo, o escopo de fundação. O apetite manda no escopo, não o contrário.
 
-### 10. Fundação: harness e walking skeleton (só no primeiro módulo)
+#### Escopo de fundação (primeiro ciclo do primeiro módulo)
 
 Antes da primeira feature, o repositório precisa ter:
 
@@ -186,17 +185,19 @@ Antes da primeira feature, o repositório precisa ter:
 - infraestrutura base provisionada por código: contas, segredos e deploy sem credencial fixa;
 - controles de custo de `docs/infraestrutura.md` ligados antes do primeiro deploy (orçamento com alerta, detecção de anomalia, alertas de cota gratuita).
 
-Depois, um **walking skeleton**: uma fatia fina de ponta a ponta já no ar (por exemplo login → tela inicial vazia, com papéis), com deploy automático a cada merge. Toda feature nasce em cima dele. A fundação também é quebrada em cards (passo 11).
+Depois, um **walking skeleton**: uma fatia fina de ponta a ponta já no ar (por exemplo login → tela inicial vazia, com papéis), com deploy automático a cada merge. Toda feature nasce em cima dele. A fundação é quebrada em cards no passo 10, os primeiros do ciclo, e acompanhada no hill chart como os outros escopos.
+
+O escopo de fundação termina quando: o deploy é automático a cada merge, os sensores estão verdes, os alertas de custo estão ligados e a fatia mínima de ponta a ponta funciona.
 
 As ferramentas de cada item são decididas por ADR no projeto.
 
-### 11. Cards
+### 10. Cards
 
 - **O quê:** cada escopo do pitch vira cards de fatia vertical, que servem de prompt para o agente: IDs de requisito, critérios Dado/Quando/Então, limite de camadas, o que não fazer, INVEST. Issues com label de contexto e de tipo e milestone da etapa.
 - **Skill:** `cards-para-agentes`.
 - **Saída:** quadro do projeto com as colunas Backlog → Pronto para o agente → Em andamento → Em revisão → Feito.
 
-### 12. Ciclo de cada card
+### 11. Ciclo de cada card
 
 1. **Spec do card:** critérios de aceite (casos normais e de borda) e design, quando o card não bastar.
 2. **Testes antes do código**, com DDD tático: agregados, invariantes, eventos de domínio. Pirâmide: muitos testes de domínio, integração com containers reais, contrato entre front e API, poucos E2E.
@@ -208,19 +209,19 @@ As ferramentas de cada item são decididas por ADR no projeto.
 
 ## Fase C. Cada lançamento
 
-### 13. Lançamento
+### 12. Lançamento
 
 - Checklist de lançamento; release notes para quem usa.
 - Liberação gradual por feature flag, pessoa a pessoa ou grupo a grupo, com o que observar em cada etapa e o critério do kill switch.
 
-### 14. Operação
+### 13. Operação
 
 - SLOs com alerta e error budget (ver os RNF do PRD).
 - Runbook para as falhas previstas (por exemplo, fila parada, DLQ cheia, integração fora do ar).
 - Postmortem sem culpados para todo incidente real, mesmo pequeno.
 - Agente de operação: investiga e propõe; ação irreversível só com aprovação humana.
 
-### 15. Medição e aprendizado
+### 14. Medição e aprendizado
 
 - **Produto:** uso semanal, funil e retenção por módulo; métricas de sucesso do PRD do módulo.
 - **Engenharia:** DORA do repositório; custo em tokens por PR e por módulo.
@@ -253,7 +254,7 @@ Os passos 5 a 9 de cada módulo são repetitivos o bastante para agentes. A regr
 
 - **Passo 2 e 5:** critério de qualidade e limite de autonomia no PRD; o conjunto dourado de evals nasce antes do código.
 - **Passo 7:** o modelo fica atrás de uma porta, separado da lógica de negócio; dados privados, conteúdo não confiável e capacidade de agir nunca juntos no mesmo agente.
-- **Passos 10 e 14:** tracing com as convenções de GenAI do OpenTelemetry, guardrails, versionamento de prompt e modelo, orçamento mensal com alerta.
+- **Fundação e passo 13:** tracing com as convenções de GenAI do OpenTelemetry, guardrails, versionamento de prompt e modelo, orçamento mensal com alerta.
 
 ---
 
