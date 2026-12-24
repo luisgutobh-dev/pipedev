@@ -18,6 +18,7 @@ O primeiro projeto que segue o processo é o [Ninho](https://github.com/luisguto
 | --- | --- | --- |
 | Skill | `processo` | Lê o processo e o `docs/processos.md` do projeto antes de qualquer trabalho |
 | Skills dos passos | `entrevistas-de-descoberta`, `prd`, `ddd`, `design-doc`, `adr`, `shaping`, `cards-para-agentes` | Templates e checklists de cada artefato |
+| Skill | `revisao-seguranca-pr` | Revisão de segurança de cada PR no passo 11: modelo de ameaças com STRIDE e OWASP Top 10:2025 |
 | Skill | `conduzir-modulo` | Orquestra os passos 5 a 9 de um módulo com os subagentes, um PR por passo |
 | Skill | `atualizar-processo` | Leva as mudanças de uma versão nova para o projeto, por PR (só quando chamada) |
 | Subagente | `contexto-do-modulo` | Brief do módulo (só leitura) |
