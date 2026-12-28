@@ -71,7 +71,7 @@ O portão é o que precisa ser verdade para avançar ao passo seguinte. Toda sa�
 | 4. Design system e protótipos | PRD geral, mapa de DDD | Design system e protótipos versionados em `docs/design/` | (ferramenta de design do projeto) | Cada fluxo principal aprovado pelo mantenedor; o que mudou voltou ao PRD |
 | 5. PRD do módulo | PRD geral, protótipos, conversas | `docs/prd/<modulo>.md` | `prd` (módulo) | Escopo do MVP, não objetivos, critério de parada e perguntas de produto respondidas |
 | 6. Domínio do módulo | PRD do módulo | Event storming, BC Canvas, glossário e mapa de contextos em `docs/dominio/` | `ddd` (event storming, canvas, glossário, mapa de contextos) | Agregados, eventos e invariantes nomeados na linguagem do glossário |
-| 7. Design doc | PRD do módulo, domínio | `docs/design/<modulo>-design-doc.md`; contêineres novos em `docs/arquitetura.md`; peças do módulo em `docs/infraestrutura.md` | `design-doc` | C4 (níveis 2 e 3 do módulo em diagrama), fluxos e cada RNF com uma decisão ou um ADR pendente; perguntas técnicas respondidas; desenho de infraestrutura atualizado |
+| 7. Design doc | PRD do módulo, domínio | `docs/design/<modulo>-design-doc.md`; contêineres novos em `docs/arquitetura.md`; peças do módulo em `docs/infraestrutura.md` | `design-doc` | C4 (níveis 2 e 3 do módulo em diagrama), fluxos e cada RNF com uma decisão ou um ADR pendente; perguntas técnicas respondidas; testes opcionais decididos; desenho de infraestrutura atualizado |
 | 8. ADRs | Decisões pendentes do design doc | `docs/adr/NNNN-*.md` | `adr` | Os ADRs que bloqueiam o primeiro ciclo estão aceitos |
 | 9. Shaping | PRD do módulo, design doc, ADRs, `docs/infraestrutura.md` | Pitch do ciclo (apetite, story map, escopos, spikes, infraestrutura nova do módulo; no primeiro módulo, também o escopo de fundação) em `docs/ciclos/` | `shaping` | Apetite definido pelo mantenedor e pitch aprovado, com a infraestrutura nova listada e, no primeiro módulo, o escopo de fundação |
 | 10. Cards | Pitch, escopos | Issues, uma por fatia vertical | `cards-para-agentes` | Card com IDs de requisito, Dado/Quando/Então e o que não fazer; coluna "Pronto para o agente" |
@@ -152,6 +152,7 @@ Os passos 5 a 9 são conduzidos pela skill `conduzir-modulo` com os subagentes d
   - fluxos principais, modelo de dados e integrações;
   - cada requisito não funcional vira uma decisão (fila, cache, SQL ou NoSQL, tempo real), com estimativa de capacidade;
   - modelo de ameaças (papéis, fronteiras de confiança, dados sensíveis e riscos aceitos), que é a referência da revisão de segurança de cada PR no passo 11;
+  - testes do módulo: o que cada nível da pirâmide cobre, se o módulo é do núcleo (e então tem teste de mutação) e os dois opcionais, propriedades e acessibilidade. A skill recomenda sim ou não para cada opcional, o mantenedor decide, e a resposta fica na seção de testes com o motivo. Os cards seguem o que estiver lá;
   - decisões com alternativas e perguntas técnicas em aberto.
 - **IA:** propõe alternativas e aponta riscos; a escolha é humana.
 - **Skill:** `design-doc`.
@@ -182,6 +183,8 @@ Antes da primeira feature, o repositório precisa ter:
 - o hook `Stop` de `templates/projeto/settings.trecho-fundacao.json` no `.claude/settings.json`: o agente não encerra com a verificação rápida falhando;
 - o plugin deste processo habilitado em `.claude/settings.json` e as skills próprias do projeto em `.claude/skills/`;
 - CI: testes, lint, fitness functions, revisor automático (com a skill `revisao-seguranca-pr` do plugin) e teto de custo por execução de agente;
+- segurança automática, que bloqueia: segredo no código (o histórico inteiro uma vez, na fundação, e depois cada push ou PR) e dependência com vulnerabilidade conhecida que o PR traz. Vale o recurso da hospedagem do repositório ou um job do CI. Uma varredura agendada cobre as vulnerabilidades publicadas depois do merge. Exceção só por escrito, com motivo e prazo;
+- autorização por rota: rota sem permissão declarada é negada, e um teste enumera as rotas e quebra o build se faltar uma na matriz de autorização (ver o passo 11);
 - observabilidade básica: tracing, política de logs com mascaramento, telemetria de tokens dos agentes;
 - feature flags e ambientes (local espelhando a nuvem, produção);
 - infraestrutura base provisionada por código: contas, segredos e deploy sem credencial fixa;
@@ -204,10 +207,13 @@ As ferramentas de cada item são decididas por ADR no projeto.
 Conduzido pela skill `conduzir-card`: uma sessão, uma branch e um worktree por card, até o PR aberto.
 
 1. **Spec do card:** critérios de aceite (casos normais e de borda) e design, quando o card não bastar.
-2. **Testes antes do código**, com DDD tático: agregados, invariantes, eventos de domínio. Pirâmide: muitos testes de domínio, integração com containers reais, contrato entre front e API, poucos E2E.
+2. **Testes antes do código**, com DDD tático: agregados, invariantes, eventos de domínio. Pirâmide: muitos testes de domínio, integração com containers reais, contrato entre front e API, poucos E2E. Além da pirâmide:
+   - **Autorização por rota (sempre):** cada rota nova ou alterada tem uma linha na matriz: cada papel, o pedido sem sessão e, quando o dado tem dono, o pedido de outro dono, cada um com a resposta esperada. Vale o que o servidor responde, não o que a tela esconde.
+   - **Mutação (só no domínio dos módulos do núcleo):** uma ferramenta altera o código de propósito e confere se algum teste falha. Quem implementa roda uma vez no fim do card, só nos arquivos de domínio alterados, e cada mutante que sobrevive ganha um teste ou uma justificativa no PR. No CI, roda no domínio inteiro numa execução agendada (semanal, por exemplo), fora dos PRs, e o projeto diz quando ligá-la. Nunca entra na verificação rápida nem na completa. A nota mínima, se houver, é do mantenedor.
+   - **Propriedades e acessibilidade (opcionais por módulo):** só quando a seção de testes do design doc diz sim.
 3. **O agente implementa** na ordem de camadas definida pelo projeto (por ADR), pedindo esclarecimento quando o card conflitar com os documentos do projeto.
-4. **Sensores:** testes, lint, fitness functions, revisor automático e teto de custo. Vermelho em qualquer um é trabalho não terminado. O subagente `revisor-de-card`, que não viu o código ser escrito, compara o diff com o card. O PR traz a evidência: o comando rodado e a saída.
-   - **Teto de custo:** execução sem acompanhamento sempre com `--max-turns` e `--max-budget-usd`, e só com a branch principal protegida. O padrão é 60 turnos e US$ 3 por card, com Sonnet e esforço médio; o projeto pode mudar os números nas adaptações.
+4. **Sensores:** testes, lint, fitness functions, segurança automática (segredos e dependências), revisor automático e teto de custo. Vermelho em qualquer um é trabalho não terminado. O subagente `revisor-de-card`, que não viu o código ser escrito, compara o diff com o card. O PR traz a evidência: o comando rodado e a saída.
+   - **Teto de custo:** execução sem acompanhamento sempre com `--max-turns` e `--max-budget-usd`, e só com a branch principal protegida. O padrão é 60 turnos e US$ 3 por card, com `sonnet` e esforço médio; o gasto dos subagentes revisores, que usam `opus`, entra nesse valor. O projeto pode mudar os números nas adaptações.
    - **Plano com limite de uso (Pro, Max):** o `claude -p` gasta os mesmos limites da conta, e o valor em dólar é só uma estimativa a preço de API que serve de freio. Por isso: um card por vez e no máximo um por janela de 5 horas; começar só com menos de 50% da janela e menos de 70% da semana usados no `/usage`; créditos de uso desligados.
    - **Calibrar:** os 3 primeiros cards de um projeto rodam com o mantenedor acompanhando, e o consumo de cada um é anotado para ajustar os números.
 5. **Revisão de segurança** com a skill `revisao-seguranca-pr` em todo PR que cruza uma fronteira de confiança (rota nova, papel, dado pessoal, integração externa, chamada a LLM). Ela lê o modelo de ameaças do design doc; se o PR muda esse modelo, a atualização entra no mesmo PR.
@@ -257,6 +263,22 @@ Os passos 5 a 9 de cada módulo são repetitivos o bastante para agentes. A regr
 **Modo estudo:** o redator não escreve; o mantenedor escreve e o agente só faz o brief, as perguntas e a revisão.
 
 **Pré-requisito:** o primeiro módulo passa pelos passos 5 a 9 sem o pipeline. Os artefatos dele viram o gabarito dos próximos.
+
+## Modelo de cada papel
+
+Quem revisa usa um modelo diferente de quem escreveu, em contexto limpo, para não repetir o mesmo raciocínio. Os apelidos (`sonnet`, `opus`) acompanham as versões novas sem editar nada.
+
+| Papel | Peça | Modelo |
+| --- | --- | --- |
+| Implementar um card | `conduzir-card` | `sonnet`; o mantenedor sobe para `opus` num card difícil (domínio novo, concorrência) |
+| Revisar o card | `revisor-de-card` | `opus`, esforço médio |
+| Revisar a segurança | `revisao-seguranca-pr` (roda num subagente) | `opus`, esforço médio |
+| Revisor automático do CI | Action do projeto | `opus`, esforço médio, com o teto de custo do escopo de fundação |
+| Redigir um passo | `redator-de-passo` | `opus` (design e arquitetura) |
+| Conferir um portão | `revisor-de-portao` | `opus`, esforço médio |
+| Brief e consolidação | `contexto-do-modulo`, `consolidador` | `sonnet` |
+
+O projeto pode trocar um modelo nas adaptações. A troca se confirma pela medição: o custo por PR e por execução de agente (passo 14) diz se o modelo maior vale o que gasta.
 
 ## Features de IA: o que muda
 

@@ -25,7 +25,7 @@ Se o projeto já tiver um formato de planejamento, ele vale mais que este. Use e
 
 1. Leia o PRD (geral e do módulo), o design doc, os ADRs e o roadmap. O shaping não inventa requisito: ele escolhe e corta entre os que já existem, citando os IDs (`RF-<X>-NN`, `RNF-<X>-NN`).
 2. Confira o que precisa estar pronto antes: decisões que o design doc marca como "antes da etapa N" e ADRs pendentes. O que faltar vira pré-requisito explícito no pitch ou um spike.
-   - **Primeiro ciclo do primeiro módulo:** a fundação (CI, testes, fitness functions, observabilidade, flags, ambientes, infraestrutura base por código e controles de custo; lista completa no processo, seção "Escopo de fundação") não é pré-requisito: é um escopo obrigatório do pitch, o primeiro, e conta no apetite. Nos módulos seguintes ela já existe.
+   - **Primeiro ciclo do primeiro módulo:** a fundação (CI, testes, fitness functions, segurança automática no CI, autorização por rota, observabilidade, flags, ambientes, infraestrutura base por código e controles de custo; lista completa no processo, seção "Escopo de fundação") não é pré-requisito: é um escopo obrigatório do pitch, o primeiro, e conta no apetite. Nos módulos seguintes ela já existe.
 3. **Pergunte o apetite a quem decide.** O apetite é uma decisão de valor, não uma estimativa técnica. Não o defina sozinho. Se ninguém respondeu, entregue o pitch com o apetite em aberto e duas opções de corte (por exemplo, "2 semanas: só X" e "6 semanas: X, Y e Z"), e pare antes dos cards.
 4. Pergunte a capacidade real: quantas horas por semana a pessoa tem, e quanto disso vai para revisão. Com IA gerando código, **o gargalo é revisar e validar**, então o ciclo se mede pelo tempo de revisão e teste de quem mantém o projeto.
 

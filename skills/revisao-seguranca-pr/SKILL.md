@@ -1,6 +1,9 @@
 ---
 name: "revisao-seguranca-pr"
 description: "Revisa a segurança de um pull request com o modelo de ameaças da OWASP (4 perguntas, STRIDE) e o OWASP Top 10:2025. Use ao pedirem revisão de segurança de PR, diff ou branch."
+context: fork
+model: opus
+effort: medium
 ---
 
 # Revisão de segurança de PR

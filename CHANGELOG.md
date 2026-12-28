@@ -10,6 +10,26 @@ Minor: limites padrão para a execução de um card sem acompanhamento.
 - Regras para plano com limite de uso (Pro, Max): um card por vez e no máximo um por janela de 5 horas, folga mínima no `/usage` e créditos de uso desligados.
 - Adaptação nos projetos: trocar a linha do passo 11 sobre execução sem acompanhamento em `docs/processos.md`.
 
+## 2.5.0 (28/12/2026)
+
+Minor: três tipos de teste entram como padrão e dois como opcionais por módulo.
+
+- **Autorização por rota (padrão):** rota sem permissão declarada é negada, e um teste enumera as rotas e exige a matriz com cada papel, sem sessão e outro dono. A regra veio do Ninho.
+- **Segurança automática no CI (padrão):** o escopo de fundação ganha bloqueio de segredos e de dependências vulneráveis e uma varredura agendada.
+- **Mutação (padrão só no domínio dos módulos do núcleo):** `scripts/verificar.sh --mutacao` uma vez no fim do card, nos arquivos alterados, e execução agendada no CI, fora dos PRs. Mutante que sobrevive ganha teste ou justificativa no PR.
+- **Propriedades e acessibilidade (opcionais por módulo):** a skill `design-doc` pergunta sobre cada um, com uma recomendação, e a decisão do mantenedor fica na seção "13. Testes". Os cards seguem o que estiver lá.
+- `cards-para-agentes`, `conduzir-card`, `revisor-de-card` e `revisor-de-portao` passam a pedir e a conferir esses testes.
+- Adaptação nos projetos: nos design docs que já existem, completar a seção de testes (autorização, mutação e os dois opcionais, com a decisão do mantenedor); incluir a segurança automática e a autorização por rota no escopo de fundação; copiar o modo `--mutacao` do `verificar.sh` e a linha dele no `AGENTS.md`.
+
+## 2.4.0 (28/12/2026)
+
+Minor: cada agente e skill que implementa ou revisa tem modelo definido.
+
+- Seção nova "Modelo de cada papel" no processo: quem implementa usa `sonnet` e quem revisa usa `opus` com esforço médio, em contexto limpo.
+- Cabeçalhos: `revisor-de-card` e `revisor-de-portao` com `opus` e esforço médio; `redator-de-passo` com `opus`; `contexto-do-modulo` e `consolidador` com `sonnet`; `conduzir-card` com `sonnet` (e `--model sonnet` na execução sem acompanhamento).
+- `revisao-seguranca-pr` passa a rodar num subagente (`context: fork`) com `opus` e esforço médio, independente da sessão que escreveu o código.
+- Adaptação nos projetos: o revisor automático do CI usa `opus` com esforço médio; troca de modelo vai para as adaptações.
+
 ## 2.3.0 (28/12/2026)
 
 Minor: o passo 11 ganha condutor, revisor e verificação obrigatória, e a leitura do processo fica menor. Também veio da avaliação contra as [boas práticas do Claude Code](https://code.claude.com/docs/en/best-practices).

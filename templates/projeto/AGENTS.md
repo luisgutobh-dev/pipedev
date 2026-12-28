@@ -17,6 +17,7 @@ _Preenchidos na fundação. São a forma de conferir o próprio trabalho: rode e
 - Instalar: `<comando>`
 - Verificação rápida (tipos, lint, testes sem container): `scripts/verificar.sh`
 - Verificação completa, igual à do CI: `scripts/verificar.sh --tudo`
+- Mutação, só no domínio do núcleo e fora das duas acima: `scripts/verificar.sh --mutacao <arquivos>`
 - Um arquivo de teste: `<comando> <caminho>`
 
 ## O que não dá para descobrir lendo o repositório
