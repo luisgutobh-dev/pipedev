@@ -2,6 +2,14 @@
 
 Formato: uma seção por versão, a mais nova em cima. Major, minor e patch como em [Como o processo muda](processo/processo.md#como-o-processo-muda).
 
+## 2.4.0 (28/12/2026)
+
+Minor: limites padrão para a execução de um card sem acompanhamento.
+
+- Passo 11 e skill `conduzir-card`: 60 turnos e US$ 3 por card, com Sonnet e esforço médio, salvo adaptação do projeto. São valores iniciais, a calibrar com os 3 primeiros cards acompanhados.
+- Regras para plano com limite de uso (Pro, Max): um card por vez e no máximo um por janela de 5 horas, folga mínima no `/usage` e créditos de uso desligados.
+- Adaptação nos projetos: trocar a linha do passo 11 sobre execução sem acompanhamento em `docs/processos.md`.
+
 ## 2.3.0 (28/12/2026)
 
 Minor: o passo 11 ganha condutor, revisor e verificação obrigatória, e a leitura do processo fica menor. Também veio da avaliação contra as [boas práticas do Claude Code](https://code.claude.com/docs/en/best-practices).

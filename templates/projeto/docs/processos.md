@@ -17,7 +17,7 @@ O <projeto> segue o pipedev, o processo de construção. Os passos, os portões,
 _Só o que muda em relação ao processo: um caminho diferente, um passo a mais, uma ferramenta decidida por ADR. Cada adaptação diz o passo a que se refere._
 
 - **Passo <n>:** <adaptação>
-- **Passo 11, execução sem acompanhamento:** no máximo <n> turnos e US$ <valor> por card. _Enquanto não houver números aqui, o agente não roda sozinho._
+- **Passo 11, execução sem acompanhamento:** <"os padrões do processo" ou os números do projeto: turnos, US$, modelo e esforço>. Cards de calibração já feitos: <0 de 3>. _Até os 3 estarem feitos, o agente não roda sozinho._
 
 ## Onde estamos (<módulo>, <data>)
 

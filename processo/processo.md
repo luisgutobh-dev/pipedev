@@ -1,6 +1,6 @@
 # pipedev: processo de construção
 
-Versão 2.3.0 · mudanças em [CHANGELOG.md](../CHANGELOG.md)
+Versão 2.4.0 · mudanças em [CHANGELOG.md](../CHANGELOG.md)
 
 Como um produto de software é construído, do problema ao código e à operação. Vale para pessoas e para agentes.
 
@@ -207,7 +207,9 @@ Conduzido pela skill `conduzir-card`: uma sessão, uma branch e um worktree por 
 2. **Testes antes do código**, com DDD tático: agregados, invariantes, eventos de domínio. Pirâmide: muitos testes de domínio, integração com containers reais, contrato entre front e API, poucos E2E.
 3. **O agente implementa** na ordem de camadas definida pelo projeto (por ADR), pedindo esclarecimento quando o card conflitar com os documentos do projeto.
 4. **Sensores:** testes, lint, fitness functions, revisor automático e teto de custo. Vermelho em qualquer um é trabalho não terminado. O subagente `revisor-de-card`, que não viu o código ser escrito, compara o diff com o card. O PR traz a evidência: o comando rodado e a saída.
-   - **Teto de custo:** execução sem acompanhamento sempre com `--max-turns` e `--max-budget-usd`, nos valores que o mantenedor definiu nas adaptações do projeto, e só com a branch principal protegida.
+   - **Teto de custo:** execução sem acompanhamento sempre com `--max-turns` e `--max-budget-usd`, e só com a branch principal protegida. O padrão é 60 turnos e US$ 3 por card, com Sonnet e esforço médio; o projeto pode mudar os números nas adaptações.
+   - **Plano com limite de uso (Pro, Max):** o `claude -p` gasta os mesmos limites da conta, e o valor em dólar é só uma estimativa a preço de API que serve de freio. Por isso: um card por vez e no máximo um por janela de 5 horas; começar só com menos de 50% da janela e menos de 70% da semana usados no `/usage`; créditos de uso desligados.
+   - **Calibrar:** os 3 primeiros cards de um projeto rodam com o mantenedor acompanhando, e o consumo de cada um é anotado para ajustar os números.
 5. **Revisão de segurança** com a skill `revisao-seguranca-pr` em todo PR que cruza uma fronteira de confiança (rota nova, papel, dado pessoal, integração externa, chamada a LLM). Ela lê o modelo de ameaças do design doc; se o PR muda esse modelo, a atualização entra no mesmo PR.
 6. **Revisão humana** com a rubrica de review, e merge.
 7. **Deploy** atrás de feature flag.
