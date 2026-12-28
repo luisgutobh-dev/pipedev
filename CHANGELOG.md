@@ -2,7 +2,7 @@
 
 Formato: uma seção por versão, a mais nova em cima. Major, minor e patch como em [Como o processo muda](processo/processo.md#como-o-processo-muda).
 
-## 2.4.0 (28/12/2026)
+## 2.6.0 (28/12/2026)
 
 Minor: limites padrão para a execução de um card sem acompanhamento.
 
