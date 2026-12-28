@@ -2,6 +2,15 @@
 
 Formato: uma seção por versão, a mais nova em cima. Major, minor e patch como em [Como o processo muda](processo/processo.md#como-o-processo-muda).
 
+## 2.4.0 (28/12/2026)
+
+Minor: cada agente e skill que implementa ou revisa tem modelo definido.
+
+- Seção nova "Modelo de cada papel" no processo: quem implementa usa `sonnet` e quem revisa usa `opus` com esforço médio, em contexto limpo.
+- Cabeçalhos: `revisor-de-card` e `revisor-de-portao` com `opus` e esforço médio; `redator-de-passo` com `opus`; `contexto-do-modulo` e `consolidador` com `sonnet`; `conduzir-card` com `sonnet` (e `--model sonnet` na execução sem acompanhamento).
+- `revisao-seguranca-pr` passa a rodar num subagente (`context: fork`) com `opus` e esforço médio, independente da sessão que escreveu o código.
+- Adaptação nos projetos: o revisor automático do CI usa `opus` com esforço médio; troca de modelo vai para as adaptações.
+
 ## 2.3.0 (28/12/2026)
 
 Minor: o passo 11 ganha condutor, revisor e verificação obrigatória, e a leitura do processo fica menor. Também veio da avaliação contra as [boas práticas do Claude Code](https://code.claude.com/docs/en/best-practices).
