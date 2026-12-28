@@ -118,6 +118,8 @@ Cenário: <caso de borda ou erro>
 
 ### Pronto quando
 - [ ] Cenários acima automatizados e passando no CI
+- [ ] Evidência no PR: comando de verificação rodado e o fim da saída (e captura de tela, se houver tela)
+- [ ] Lacunas do `revisor-de-card` resolvidas ou respondidas no PR
 - [ ] Fitness functions passando
 - [ ] Em hexagonal: adaptador real testado com banco de teste e suíte de contrato passando contra ele e contra o em memória
 - [ ] Diff revisável em 20 a 30 minutos

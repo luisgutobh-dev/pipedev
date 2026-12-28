@@ -2,7 +2,7 @@
 
 Processo: [pipedev](https://github.com/luisgutobh-dev/pipedev/blob/main/processo/processo.md) · versão <x.y.z>
 
-O <projeto> segue o pipedev, o processo de construção. Os passos, os portões, as skills e os agentes estão lá; este arquivo guarda só o que é do <projeto>: os módulos, as adaptações e onde estamos. **Quando os dois divergem, vale a adaptação daqui.** Antes de qualquer trabalho, o agente lê os dois (skill `pipedev:processo`).
+O <projeto> segue o pipedev, o processo de construção. Os passos, os portões, as skills e os agentes estão lá; este arquivo guarda só o que é do <projeto>: os módulos, as adaptações e onde estamos. **Quando os dois divergem, vale a adaptação daqui.** Ao trabalhar num passo, o agente lê as adaptações e o "Onde estamos" daqui e a seção desse passo no processo (skill `pipedev:processo`).
 
 ## Módulos
 
@@ -17,6 +17,7 @@ O <projeto> segue o pipedev, o processo de construção. Os passos, os portões,
 _Só o que muda em relação ao processo: um caminho diferente, um passo a mais, uma ferramenta decidida por ADR. Cada adaptação diz o passo a que se refere._
 
 - **Passo <n>:** <adaptação>
+- **Passo 11, execução sem acompanhamento:** no máximo <n> turnos e US$ <valor> por card. _Enquanto não houver números aqui, o agente não roda sozinho._
 
 ## Onde estamos (<módulo>, <data>)
 

@@ -2,6 +2,17 @@
 
 Formato: uma seção por versão, a mais nova em cima. Major, minor e patch como em [Como o processo muda](processo/processo.md#como-o-processo-muda).
 
+## 2.3.0 (28/12/2026)
+
+Minor: o passo 11 ganha condutor, revisor e verificação obrigatória, e a leitura do processo fica menor. Também veio da avaliação contra as [boas práticas do Claude Code](https://code.claude.com/docs/en/best-practices).
+
+- Skill nova `conduzir-card`: do card pronto ao PR aberto, uma sessão e um worktree por card. Execução sem acompanhamento só com limite de turnos e de gasto definidos pelo mantenedor.
+- Subagente novo `revisor-de-card`: compara o diff com o card, só leitura, sem estilo. O template de card pede a evidência no PR.
+- Fundação: `scripts/verificar.sh` (um comando, rápido por padrão, `--tudo` para o CI) e hook `Stop` que não deixa o agente encerrar com a verificação rápida falhando.
+- Leitura sob demanda: a skill `processo` lê as adaptações do projeto e só a seção do passo, e tarefa fora do processo não exige leitura.
+- Template do `AGENTS.md`: seção "Comandos" e "O que não dá para descobrir lendo o repositório" no lugar do mapa de pastas.
+- Adaptação nos projetos: trocar o item "Processo" do `AGENTS.md` e a frase de leitura do `docs/processos.md`, enxugar o mapa de pastas, definir os limites do passo 11 e incluir a verificação e o hook `Stop` no escopo de fundação.
+
 ## 2.2.0 (28/12/2026)
 
 Minor: o hook fica mais rígido e o template ganha permissões. Veio da avaliação do pipedev contra as [boas práticas do Claude Code](https://code.claude.com/docs/en/best-practices).
