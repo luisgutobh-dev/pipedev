@@ -16,6 +16,7 @@ Recebe: o passo, o módulo e os arquivos alterados.
    - todo termo de domínio está no glossário, com o mesmo sentido;
    - os contextos e as relações batem com o mapa de contextos;
    - no passo 7, todo RNF que se aplica ao módulo tem uma decisão ou um ADR pendente, e as peças novas aparecem em `docs/arquitetura.md` e `docs/infraestrutura.md`;
+   - no passo 7, a seção de testes cobre a autorização de toda rota, tem mutação se o mapa estratégico põe o módulo no núcleo e traz sim ou não, com motivo, em cada teste opcional ("a decidir" é pendência);
    - no passo 8, o número do ADR é o reservado, o status está certo e nenhum ADR aceito foi editado;
    - no passo 9, o apetite veio do mantenedor e a infraestrutura nova está listada como escopo;
    - nenhum dado pessoal real e nenhuma lição aprendida nos documentos de modelo.

@@ -2,6 +2,17 @@
 
 Formato: uma seção por versão, a mais nova em cima. Major, minor e patch como em [Como o processo muda](processo/processo.md#como-o-processo-muda).
 
+## 2.5.0 (28/12/2026)
+
+Minor: três tipos de teste entram como padrão e dois como opcionais por módulo.
+
+- **Autorização por rota (padrão):** rota sem permissão declarada é negada, e um teste enumera as rotas e exige a matriz com cada papel, sem sessão e outro dono. A regra veio do Ninho.
+- **Segurança automática no CI (padrão):** o escopo de fundação ganha varredura de segredos e de dependências vulneráveis, que quebra o build, e uma varredura agendada.
+- **Mutação (padrão só no domínio dos módulos do núcleo):** job próprio no CI e `scripts/verificar.sh --mutacao`, fora da verificação rápida e da completa. Mutante que sobrevive ganha teste ou justificativa no PR.
+- **Propriedades e acessibilidade (opcionais por módulo):** a skill `design-doc` pergunta sobre cada um, com uma recomendação, e a decisão do mantenedor fica na seção "13. Testes". Os cards seguem o que estiver lá.
+- `cards-para-agentes`, `conduzir-card`, `revisor-de-card` e `revisor-de-portao` passam a pedir e a conferir esses testes.
+- Adaptação nos projetos: nos design docs que já existem, completar a seção de testes (autorização, mutação e os dois opcionais, com a decisão do mantenedor); incluir a segurança automática e a autorização por rota no escopo de fundação; copiar o modo `--mutacao` do `verificar.sh` e a linha dele no `AGENTS.md`.
+
 ## 2.3.0 (28/12/2026)
 
 Minor: o passo 11 ganha condutor, revisor e verificação obrigatória, e a leitura do processo fica menor. Também veio da avaliação contra as [boas práticas do Claude Code](https://code.claude.com/docs/en/best-practices).

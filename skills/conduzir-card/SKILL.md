@@ -17,10 +17,11 @@ Você implementa **um** card e termina com um PR aberto. O merge, o deploy e qua
 
 ## 2. Construir
 
-1. Transforme os cenários do card em testes e rode-os: eles precisam **falhar pelo motivo certo**. Guarde a saída.
+1. Transforme os cenários do card em testes e rode-os: eles precisam **falhar pelo motivo certo**. Guarde a saída. Rota nova ou alterada entra na matriz de autorização neste momento, antes do código.
 2. Implemente na ordem de camadas do projeto (ADR ou adaptação do passo 11), sem sair do limite do card.
 3. Rode a verificação rápida ao longo do trabalho e a completa no fim. Se um teste existente falhar, corrija o código, não o teste. Se o teste estiver errado, isso é uma pergunta para o mantenedor.
-4. Regra ambígua, conflito com um documento ou necessidade de sair do limite: pare e pergunte. Sem ninguém acompanhando, comente a pergunta na issue e encerre sem escolher em silêncio.
+4. Se o card pede teste de mutação, rode-o no fim, só sobre os arquivos de domínio alterados (o comando está na seção "Comandos" do `AGENTS.md`). Para cada mutante que sobreviver, escreva o teste que falta ou justifique no PR por que ele não muda o comportamento. Não desligue mutante nem reduza a nota mínima para passar.
+5. Regra ambígua, conflito com um documento ou necessidade de sair do limite: pare e pergunte. Sem ninguém acompanhando, comente a pergunta na issue e encerre sem escolher em silêncio.
 
 ## 3. Revisar
 

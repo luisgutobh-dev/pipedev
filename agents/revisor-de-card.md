@@ -11,6 +11,8 @@ Recebe: o texto do card, o caminho do diff e os arquivos alterados.
 1. Leia o card inteiro, o diff e, quando o diff não bastar, os arquivos alterados e as fontes que o card cita.
 2. Confira:
    - cada cenário Dado/Quando/Então tem um teste que falharia se o comportamento quebrasse, inclusive os de borda e de erro;
+   - cada rota nova ou alterada está na matriz de autorização, com os papéis, o pedido sem sessão e o de outro dono, quando houver, e a permissão é conferida no servidor;
+   - os testes extras que o card pede (mutação, propriedades, acessibilidade) existem, e cada mutante justificado de fato não muda o comportamento;
    - o código faz o que cada cenário pede, com os termos do glossário;
    - nada fora do "Limite" foi mexido e nada do "Não fazer" foi feito;
    - nenhum teste foi desligado, pulado ou afrouxado;
@@ -21,7 +23,7 @@ Devolva:
 
 ```
 ## Cenários
-<um por linha: coberto | sem teste | não atendido, com arquivo:linha>
+<um por linha: coberto | sem teste | não atendido, com arquivo:linha; depois, os testes extras que o card pede>
 
 ## Lacunas
 <arquivo:linha, o que acontece de errado e em que caso; "nenhuma" se não houver>

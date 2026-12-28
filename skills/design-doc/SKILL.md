@@ -45,7 +45,12 @@ Se o projeto já tiver um template ou um design doc anterior, ele vale mais que 
 - **Segurança e privacidade:** ameaça e controle em tabela; aponte para o modelo de ameaças completo, se houver.
 - **Observabilidade:** SLIs ligados aos requisitos não funcionais; alertas com condição e janela; eventos de produto que medem as métricas do PRD.
 - **Capacidade:** volume real de hoje e um cenário de escala alvo, com as contas visíveis e marcadas como estimativa. Conclua com o que a escala pressiona primeiro.
-- **Testes:** pirâmide com muitos testes de domínio, integração com containers reais, contrato entre front e API, poucos E2E e testes de falha. Casos de borda dos protótipos entram nos testes de domínio.
+- **Testes:** pirâmide com muitos testes de domínio, integração com containers reais, contrato entre front e API, poucos E2E e testes de falha. Casos de borda dos protótipos entram nos testes de domínio. Mais três pontos:
+  - **Autorização por rota (sempre):** a matriz cobre toda rota da seção 7 com cada papel, o pedido sem sessão e, quando o dado tem dono, o pedido de outro dono. Módulo sem rota diz isso.
+  - **Mutação (só em módulo do núcleo):** confira a classificação no mapa estratégico. No núcleo, liste as pastas de domínio que entram; fora dele, escreva "não se aplica" e a classificação.
+  - **Opcionais, decididos pelo mantenedor:** pergunte sobre cada um, com a sua recomendação e o motivo, e registre sim ou não. Sem resposta, deixe a linha como "a decidir" e repita a pergunta na seção 15; não escolha por ele.
+    - *Propriedades* (entradas geradas): recomende sim quando houver regra com muitas combinações, como dinheiro, datas, arredondamento, rateio, conciliação ou importação. Cadastro simples não precisa.
+    - *Acessibilidade* (varredura automática nos E2E): recomende sim quando o módulo tiver tela própria usada por pessoas. Ela acha só parte dos problemas, como campo sem rótulo e contraste baixo, e não substitui a conferência manual com teclado e leitor de tela.
 - **Plano de entrega:** stories na ordem, uma por PR, atrás de feature flag, com os IDs dos requisitos.
 - **Perguntas em aberto:** numeradas; quando decididas, riscadas, com a data e onde ficou registrado. Conflitos entre fontes entram aqui.
 
@@ -247,6 +252,13 @@ Conclusão: <o que a escala pressiona primeiro>.
 - **Contrato:** <OpenAPI, esquema de eventos>
 - **E2E (poucos):** <fluxos>
 - **Falha:** <o que derrubar e o que conferir>
+- **Autorização por rota:** <papéis e casos da matriz: cada papel, sem sessão, outro dono; ou "o módulo não tem rota">
+- **Mutação:** <pastas de domínio, se o módulo é do núcleo; ou "não se aplica: subdomínio de suporte/genérico">
+
+| Teste opcional | Neste módulo | Motivo |
+| --- | --- | --- |
+| Propriedades | <sim, não ou a decidir> | <regras cobertas, ou por que não vale> |
+| Acessibilidade nos E2E | <sim, não ou a decidir> | <telas cobertas, ou por que não vale> |
 
 ## 14. Plano de entrega
 
@@ -266,6 +278,7 @@ Stories na ordem, uma por PR, atrás da feature flag `<flag>`:
 - [ ] Estimativas, propostas e inferências estão marcadas; nada foi dado como testado sem ter sido.
 - [ ] Coerente com o PRD, o modelo de domínio, os ADRs e os protótipos; o que não bate está na seção 15.
 - [ ] O doc cita o PRD, não o copia.
+- [ ] A seção 13 cobre a autorização de toda rota da seção 7, diz se há mutação e traz sim ou não em cada teste opcional, decidido pelo mantenedor (ou "a decidir", com a pergunta na seção 15).
 - [ ] O índice de documentos do projeto aponta para o novo design doc.
 
 Depois da revisão, as decisões tomadas atualizam o doc, e as que pedem ADR ganham uma tarefa própria.
