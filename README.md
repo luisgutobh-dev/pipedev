@@ -16,14 +16,16 @@ O primeiro projeto que segue o processo é o [Ninho](https://github.com/luisguto
 
 | Peça | Nome | Para quê |
 | --- | --- | --- |
-| Skill | `processo` | Lê o processo e o `docs/processos.md` do projeto antes de qualquer trabalho |
+| Skill | `processo` | Lê as adaptações do projeto e a seção do passo em que o trabalho está |
 | Skills dos passos | `entrevistas-de-descoberta`, `prd`, `ddd`, `design-doc`, `adr`, `shaping`, `cards-para-agentes` | Templates e checklists de cada artefato |
 | Skill | `revisao-seguranca-pr` | Revisão de segurança de cada PR no passo 11: modelo de ameaças com STRIDE e OWASP Top 10:2025 |
 | Skill | `conduzir-modulo` | Orquestra os passos 5 a 9 de um módulo com os subagentes, um PR por passo |
+| Skill | `conduzir-card` | Conduz o passo 11 de um card: testes antes, implementação, revisão independente e PR com evidência. O merge é do mantenedor |
 | Skill | `atualizar-processo` | Leva as mudanças de uma versão nova para o projeto, por PR (só quando chamada) |
 | Subagente | `contexto-do-modulo` | Brief do módulo (só leitura) |
 | Subagente | `redator-de-passo` | Rascunho do artefato do passo, com as decisões listadas para o mantenedor |
 | Subagente | `revisor-de-portao` | Confere o portão e a coerência entre documentos, sem ter escrito o artefato (só leitura) |
+| Subagente | `revisor-de-card` | Compara o diff com o card e aponta só o que afeta a correção (só leitura) |
 | Subagente | `consolidador` | Atualiza os documentos compartilhados e "Onde estamos" |
 | Hook | `verificar_dados_sensiveis.py` | Barra dado pessoal real antes de um arquivo ser escrito ou commitado |
 
@@ -31,9 +33,10 @@ Todas as skills são chamadas com o prefixo do plugin, por exemplo `/pipedev:con
 
 ## Usar num projeto
 
-1. Copie os arquivos de [`templates/projeto/`](templates/projeto/) para o projeto e preencha os `<>`. Acrescente o trecho de `gitignore.trecho` ao `.gitignore`.
+1. Copie os arquivos de [`templates/projeto/`](templates/projeto/) para o projeto e preencha os `<>`. Acrescente o trecho de `gitignore.trecho` ao `.gitignore`. O `scripts/verificar.sh` e o `settings.trecho-fundacao.json` (hook `Stop`) ficam para a fundação, quando houver o que verificar.
 2. O `.claude/settings.json` registra este repositório como marketplace e habilita o plugin para quem abrir o projeto. Na primeira vez, o Claude Code pede para confiar na pasta e para instalar o plugin.
-3. Para instalar à mão: `/plugin marketplace add luisgutobh-dev/pipedev` e depois `/plugin install pipedev@pipedev`.
+3. O mesmo arquivo proíbe (`deny`) o Claude de ler os `.env` e as listas de dados sensíveis. O hook continua lendo as listas, porque roda fora das ferramentas do Claude. A regra não pega um script que abra o arquivo por conta própria.
+4. Para instalar à mão: `/plugin marketplace add luisgutobh-dev/pipedev` e depois `/plugin install pipedev@pipedev`.
 
 Para testar uma mudança no plugin antes de publicá-la: `claude --plugin-dir /caminho/deste/repositorio`.
 
@@ -59,7 +62,7 @@ re:conta\s+final\s+\d{4}
 
 Achou algo: a ação é bloqueada e o Claude recebe o arquivo e o tipo do achado, com o valor mascarado.
 
-O hook roda pelo `bash` e usa o primeiro Python 3 que achar (`python3`, `python` ou o lançador `py` do Windows). Sem Python 3, ele avisa e deixa passar. No Windows, o Claude Code precisa do Git Bash. Para barrar também os commits feitos por pessoas, use o mesmo script como pre-commit do git:
+O hook roda pelo `bash` e usa o primeiro Python 3 que achar (`python3`, `python` ou o lançador `py` do Windows). **Se não conseguir conferir, ele bloqueia:** sem Python 3, com erro no script ou com o git falhando, o Claude não edita arquivos, não roda comandos ou não faz o commit, conforme o caso, e recebe o motivo. O `onFailure: "block"` do `hooks.json`, que cobre também o tempo esgotado, exige o Claude Code 2.1.295 ou mais novo. No Windows, o Claude Code precisa do Git Bash. Para barrar também os commits feitos por pessoas, use o mesmo script como pre-commit do git:
 
 ```sh
 # .git/hooks/pre-commit
@@ -67,6 +70,15 @@ python3 /caminho/do/plugin/scripts/verificar_dados_sensiveis.py --staged
 ```
 
 Para conferir arquivos inteiros: `python3 scripts/verificar_dados_sensiveis.py --arquivos docs/*.md`.
+
+## Conferir este repositório
+
+```sh
+python3 -m unittest discover -s tests
+claude plugin validate .
+```
+
+O CI roda os dois em cada PR.
 
 ## Mudar o processo
 

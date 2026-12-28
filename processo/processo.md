@@ -1,10 +1,10 @@
 # pipedev: processo de construção
 
-Versão 1.0.0 · mudanças em [CHANGELOG.md](../CHANGELOG.md)
+Versão 2.3.0 · mudanças em [CHANGELOG.md](../CHANGELOG.md)
 
 Como um produto de software é construído, do problema ao código e à operação. Vale para pessoas e para agentes.
 
-Cada projeto que segue o processo tem um `docs/processos.md` próprio com três coisas: a versão do processo que segue, as adaptações do projeto e a seção "Onde estamos". Antes de qualquer trabalho, o agente lê este arquivo e o do projeto (a skill `pipedev:processo` faz isso). **Quando os dois divergem, vale a adaptação do projeto.**
+Cada projeto que segue o processo tem um `docs/processos.md` próprio com três coisas: a versão do processo que segue, as adaptações do projeto e a seção "Onde estamos". Ao trabalhar num passo, o agente lê as adaptações do projeto e a seção desse passo aqui, não os dois arquivos inteiros (a skill `pipedev:processo` faz isso). **Quando os dois divergem, vale a adaptação do projeto.**
 
 **Princípio:** quanto mais cedo no processo, mais a decisão é humana (o quê, por quê, limites). Quanto mais tarde, mais o agente executa, dentro dos trilhos definidos antes.
 
@@ -75,7 +75,7 @@ O portão é o que precisa ser verdade para avançar ao passo seguinte. Toda sa�
 | 8. ADRs | Decisões pendentes do design doc | `docs/adr/NNNN-*.md` | `adr` | Os ADRs que bloqueiam o primeiro ciclo estão aceitos |
 | 9. Shaping | PRD do módulo, design doc, ADRs, `docs/infraestrutura.md` | Pitch do ciclo (apetite, story map, escopos, spikes, infraestrutura nova do módulo; no primeiro módulo, também o escopo de fundação) em `docs/ciclos/` | `shaping` | Apetite definido pelo mantenedor e pitch aprovado, com a infraestrutura nova listada e, no primeiro módulo, o escopo de fundação |
 | 10. Cards | Pitch, escopos | Issues, uma por fatia vertical | `cards-para-agentes` | Card com IDs de requisito, Dado/Quando/Então e o que não fazer; coluna "Pronto para o agente" |
-| 11. Ciclo de cada card | Card pronto | PR com testes, merge, deploy atrás de flag | `revisao-seguranca-pr`, mais as skills do projeto em `.claude/skills/` | Sensores verdes, revisão de segurança sem achado alto aberto, revisão humana e Definition of Done |
+| 11. Ciclo de cada card | Card pronto | PR com testes, merge, deploy atrás de flag | `conduzir-card` e `revisao-seguranca-pr`, mais as skills do projeto em `.claude/skills/` | Sensores verdes, revisão de segurança sem achado alto aberto, revisão humana e Definition of Done |
 | 12. Lançamento | Módulo completo | Checklist e release notes | | Checklist cumprido |
 | 13. Operação | Módulo no ar | SLOs, runbook, postmortems | `adr` (quando um incidente gera decisão) | Contínuo |
 | 14. Medição | Um mês de uso | Relatório de impacto do módulo | | Decide: próximo módulo (5) ou volta ao problema (1) |
@@ -177,7 +177,9 @@ Os passos 5 a 9 são conduzidos pela skill `conduzir-modulo` com os subagentes d
 
 Antes da primeira feature, o repositório precisa ter:
 
-- `CLAUDE.md` e `AGENTS.md` e `docs/definition-of-done.md`;
+- `CLAUDE.md` e `AGENTS.md` (com a seção "Comandos" preenchida) e `docs/definition-of-done.md`;
+- `scripts/verificar.sh`, a verificação num comando só: rápida por padrão e completa com `--tudo`, a mesma que o CI roda;
+- o hook `Stop` de `templates/projeto/settings.trecho-fundacao.json` no `.claude/settings.json`: o agente não encerra com a verificação rápida falhando;
 - o plugin deste processo habilitado em `.claude/settings.json` e as skills próprias do projeto em `.claude/skills/`;
 - CI: testes, lint, fitness functions, revisor automático (com a skill `revisao-seguranca-pr` do plugin) e teto de custo por execução de agente;
 - observabilidade básica: tracing, política de logs com mascaramento, telemetria de tokens dos agentes;
@@ -199,10 +201,13 @@ As ferramentas de cada item são decididas por ADR no projeto.
 
 ### 11. Ciclo de cada card
 
+Conduzido pela skill `conduzir-card`: uma sessão, uma branch e um worktree por card, até o PR aberto.
+
 1. **Spec do card:** critérios de aceite (casos normais e de borda) e design, quando o card não bastar.
 2. **Testes antes do código**, com DDD tático: agregados, invariantes, eventos de domínio. Pirâmide: muitos testes de domínio, integração com containers reais, contrato entre front e API, poucos E2E.
 3. **O agente implementa** na ordem de camadas definida pelo projeto (por ADR), pedindo esclarecimento quando o card conflitar com os documentos do projeto.
-4. **Sensores:** testes, lint, fitness functions, revisor automático e teto de custo. Vermelho em qualquer um é trabalho não terminado.
+4. **Sensores:** testes, lint, fitness functions, revisor automático e teto de custo. Vermelho em qualquer um é trabalho não terminado. O subagente `revisor-de-card`, que não viu o código ser escrito, compara o diff com o card. O PR traz a evidência: o comando rodado e a saída.
+   - **Teto de custo:** execução sem acompanhamento sempre com `--max-turns` e `--max-budget-usd`, nos valores que o mantenedor definiu nas adaptações do projeto, e só com a branch principal protegida.
 5. **Revisão de segurança** com a skill `revisao-seguranca-pr` em todo PR que cruza uma fronteira de confiança (rota nova, papel, dado pessoal, integração externa, chamada a LLM). Ela lê o modelo de ameaças do design doc; se o PR muda esse modelo, a atualização entra no mesmo PR.
 6. **Revisão humana** com a rubrica de review, e merge.
 7. **Deploy** atrás de feature flag.

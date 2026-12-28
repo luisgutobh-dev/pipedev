@@ -8,7 +8,7 @@
     {
       "name": "pipedev",
       "source": "./",
-      "description": "Skills de cada passo, subagentes da fase B e hook de dados sensíveis"
+      "description": "Skills de cada passo, subagentes e hook de dados sensíveis"
     }
   ]
 }
