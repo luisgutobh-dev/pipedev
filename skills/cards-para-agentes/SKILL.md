@@ -44,6 +44,7 @@ Se o projeto já tiver template de issue ou de card, ele vale mais que este. Use
 - **Limite explícito:** em que contexto, módulo, porta e adaptador mexer, e quais pastas ou camadas não tocar. Em hexagonal: o domínio não importa framework nem adaptador; o card diz qual porta criar ou usar.
 - **Aceite executável:** cenários Dado/Quando/Então com dados concretos (valores, datas, papéis), incluindo pelo menos um caso de borda ou de erro. Evite "funciona corretamente", "rápido", "amigável".
 - **Teste antes:** o card pede que os cenários virem testes que falham antes da implementação. Se a regra de arquitetura não tem fitness function ainda, o card que a introduz vem antes.
+- **Testes além dos cenários:** siga a seção de testes do design doc. Card com rota nova ou alterada pede as linhas dela na matriz de autorização (cada papel, sem sessão, outro dono quando houver). Card que mexe no domínio de um módulo do núcleo pede o teste de mutação. Propriedades e acessibilidade entram só se o design doc diz sim, e só nos cards em que se aplicam. Se lá estiver "a decidir", ou se não houver a tabela, pergunte ao mantenedor antes de publicar os cards.
 - **Ordem de desenvolvimento em hexagonal (Cockburn):** em projeto hexagonal, o card manda construir nesta ordem: (1) casos de uso testados pela porta de entrada com adaptadores de saída em memória; (2) adaptador de entrada e tela sobre esses adaptadores em memória; (3) adaptador real testado com banco de teste real; (4) produção. Cada porta de saída tem uma suíte de contrato que roda contra o adaptador em memória e contra o real, e o adaptador em memória nunca vai para produção. Card sem tela pula o passo 2; card só de adaptador começa no 3. O card diz em que passo cada PR fica e só termina no passo 4. Se o projeto tiver ADR sobre a ordem de desenvolvimento, ele vale mais que esta regra.
 - **O que não fazer:** a lista mais importante para agentes. Inclua o que está fora do card (outros requisitos, fases futuras), dependências novas sem ADR, mudar contrato público ou esquema sem dizer, desligar ou pular teste, refatorar fora do limite, inventar regra que o PRD não tem.
 - **Dúvida não se resolve no código:** o card manda o agente parar e perguntar (ou registrar em "perguntas" no PR) quando a regra for ambígua, em vez de escolher em silêncio.
@@ -106,6 +107,7 @@ Cenário: <caso de borda ou erro>
 ### Como validar
 - Ordem (hexagonal): 1 casos de uso com adaptadores em memória → 2 tela sobre o mock → 3 adaptador real com banco de teste → 4 produção; passos que se aplicam: <...>
 - Testes: <unidade do domínio, integração do adaptador, aceite do caso de uso>; escritos antes e falhando primeiro
+- Além dos cenários (apague o que não se aplica): <autorização: rota e papéis; mutação: pasta do domínio; propriedades: regra; acessibilidade: tela>
 - Fitness functions que precisam continuar passando: <regras de dependência entre camadas, por exemplo>
 - Verificação manual, se houver: <passo curto>
 
@@ -121,6 +123,8 @@ Cenário: <caso de borda ou erro>
 - [ ] Evidência no PR: comando de verificação rodado e o fim da saída (e captura de tela, se houver tela)
 - [ ] Lacunas do `revisor-de-card` resolvidas ou respondidas no PR
 - [ ] Fitness functions passando
+- [ ] Se há rota nova ou alterada: matriz de autorização atualizada e passando
+- [ ] Se mexe no domínio do núcleo: mutantes que sobreviveram têm teste ou justificativa no PR
 - [ ] Em hexagonal: adaptador real testado com banco de teste e suíte de contrato passando contra ele e contra o em memória
 - [ ] Diff revisável em 20 a 30 minutos
 - [ ] Docs afetados atualizados (glossário, design doc), se for o caso
