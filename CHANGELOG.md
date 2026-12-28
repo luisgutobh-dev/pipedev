@@ -2,6 +2,16 @@
 
 Formato: uma seção por versão, a mais nova em cima. Major, minor e patch como em [Como o processo muda](processo/processo.md#como-o-processo-muda).
 
+## 2.1.0 (24/12/2026)
+
+Minor: skill nova e um item novo no ciclo do card, sem quebrar o que existe.
+
+- Skill nova `revisao-seguranca-pr`: revisa a segurança de um PR com o modelo de ameaças da OWASP (4 perguntas e STRIDE) e o OWASP Top 10:2025, com achado por arquivo e linha, resposta (mitigar, eliminar, transferir, aceitar) e o teste que prova a correção.
+- Passo 11: revisão de segurança com a skill em todo PR que cruza uma fronteira de confiança, antes da revisão humana. O portão pede que não haja achado alto aberto.
+- Passo 7: o modelo de ameaças do design doc passa a dizer o que contém (papéis, fronteiras, dados sensíveis, riscos aceitos), porque é a referência da revisão.
+- Fundação: o revisor automático do CI roda a skill do plugin.
+- Veio do Ninho, a partir do estudo do OWASP Threat Modeling Cheat Sheet e do Top 10.
+
 ## 1.1.0 (10/12/2026)
 
 - Regra nova: o PR liga a issue com `Closes #N`, em inglês, para o GitHub fechá-la no merge ("Fecha #N" não fecha). Está em "O que corre junto com todos os passos", na skill `processo` e no template do `AGENTS.md`. Veio do Ninho, onde as issues #56 e #64 ficaram abertas depois dos PRs que as entregaram.

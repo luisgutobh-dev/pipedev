@@ -75,7 +75,7 @@ O portão é o que precisa ser verdade para avançar ao passo seguinte. Toda sa�
 | 8. ADRs | Decisões pendentes do design doc | `docs/adr/NNNN-*.md` | `adr` | Os ADRs que bloqueiam o primeiro ciclo estão aceitos |
 | 9. Shaping | PRD do módulo, design doc, ADRs, `docs/infraestrutura.md` | Pitch do ciclo (apetite, story map, escopos, spikes, infraestrutura nova do módulo; no primeiro módulo, também o escopo de fundação) em `docs/ciclos/` | `shaping` | Apetite definido pelo mantenedor e pitch aprovado, com a infraestrutura nova listada e, no primeiro módulo, o escopo de fundação |
 | 10. Cards | Pitch, escopos | Issues, uma por fatia vertical | `cards-para-agentes` | Card com IDs de requisito, Dado/Quando/Então e o que não fazer; coluna "Pronto para o agente" |
-| 11. Ciclo de cada card | Card pronto | PR com testes, merge, deploy atrás de flag | (skills do projeto em `.claude/skills/`) | Sensores verdes, revisão humana e Definition of Done |
+| 11. Ciclo de cada card | Card pronto | PR com testes, merge, deploy atrás de flag | `revisao-seguranca-pr`, mais as skills do projeto em `.claude/skills/` | Sensores verdes, revisão de segurança sem achado alto aberto, revisão humana e Definition of Done |
 | 12. Lançamento | Módulo completo | Checklist e release notes | | Checklist cumprido |
 | 13. Operação | Módulo no ar | SLOs, runbook, postmortems | `adr` (quando um incidente gera decisão) | Contínuo |
 | 14. Medição | Um mês de uso | Relatório de impacto do módulo | | Decide: próximo módulo (5) ou volta ao problema (1) |
@@ -151,7 +151,7 @@ Os passos 5 a 9 são conduzidos pela skill `conduzir-modulo` com os subagentes d
   - estilo arquitetural, conforme os ADRs do projeto;
   - fluxos principais, modelo de dados e integrações;
   - cada requisito não funcional vira uma decisão (fila, cache, SQL ou NoSQL, tempo real), com estimativa de capacidade;
-  - modelo de ameaças;
+  - modelo de ameaças (papéis, fronteiras de confiança, dados sensíveis e riscos aceitos), que é a referência da revisão de segurança de cada PR no passo 11;
   - decisões com alternativas e perguntas técnicas em aberto.
 - **IA:** propõe alternativas e aponta riscos; a escolha é humana.
 - **Skill:** `design-doc`.
@@ -179,7 +179,7 @@ Antes da primeira feature, o repositório precisa ter:
 
 - `CLAUDE.md` e `AGENTS.md` e `docs/definition-of-done.md`;
 - o plugin deste processo habilitado em `.claude/settings.json` e as skills próprias do projeto em `.claude/skills/`;
-- CI: testes, lint, fitness functions, revisor automático e teto de custo por execução de agente;
+- CI: testes, lint, fitness functions, revisor automático (com a skill `revisao-seguranca-pr` do plugin) e teto de custo por execução de agente;
 - observabilidade básica: tracing, política de logs com mascaramento, telemetria de tokens dos agentes;
 - feature flags e ambientes (local espelhando a nuvem, produção);
 - infraestrutura base provisionada por código: contas, segredos e deploy sem credencial fixa;
@@ -203,9 +203,10 @@ As ferramentas de cada item são decididas por ADR no projeto.
 2. **Testes antes do código**, com DDD tático: agregados, invariantes, eventos de domínio. Pirâmide: muitos testes de domínio, integração com containers reais, contrato entre front e API, poucos E2E.
 3. **O agente implementa** na ordem de camadas definida pelo projeto (por ADR), pedindo esclarecimento quando o card conflitar com os documentos do projeto.
 4. **Sensores:** testes, lint, fitness functions, revisor automático e teto de custo. Vermelho em qualquer um é trabalho não terminado.
-5. **Revisão humana** com a rubrica de review, e merge.
-6. **Deploy** atrás de feature flag.
-7. **Consolidação:** as decisões do card atualizam ADRs, glossário, design doc e `CLAUDE.md`.
+5. **Revisão de segurança** com a skill `revisao-seguranca-pr` em todo PR que cruza uma fronteira de confiança (rota nova, papel, dado pessoal, integração externa, chamada a LLM). Ela lê o modelo de ameaças do design doc; se o PR muda esse modelo, a atualização entra no mesmo PR.
+6. **Revisão humana** com a rubrica de review, e merge.
+7. **Deploy** atrás de feature flag.
+8. **Consolidação:** as decisões do card atualizam ADRs, glossário, design doc e `CLAUDE.md`.
 
 ## Fase C. Cada lançamento
 
