@@ -49,12 +49,16 @@ Só rode assim se todas as respostas forem sim:
 1. O card diz o que é estar pronto?
 2. A verificação roda sozinha e o hook `Stop` está ligado?
 3. A branch principal está protegida e o trabalho fica num worktree?
-4. O mantenedor definiu os limites de turnos e de gasto nas adaptações do passo 11? Se não definiu, pergunte; não escolha os números.
+4. Os limites estão claros? Valem os das adaptações do passo 11 do projeto; sem eles, os padrões do processo: 60 turnos e US$ 3 por card, com Sonnet e esforço médio. Não aumente um limite por conta própria.
 5. O resultado é um PR que uma pessoa aprova?
+6. Em plano com limite de uso (Pro, Max), o mantenedor conferiu o `/usage` e há folga (menos de 50% da janela de 5 horas e de 70% da semana usados)? Só ele vê esse número: ao sugerir a execução, lembre-o de olhar.
 
 ```sh
-claude -p "/pipedev:conduzir-card <N>" --model sonnet --worktree card-<N> \
-  --permission-mode auto --max-turns <turnos> --max-budget-usd <dólares>
+claude -p "/pipedev:conduzir-card <N>" --worktree card-<N> \
+  --model sonnet --effort medium --permission-mode auto \
+  --max-turns 60 --max-budget-usd 3
 ```
+
+Um card por vez, e no máximo um por janela de 5 horas. Se a execução parar no limite, não a repita com um limite maior: veja se o card está grande demais e devolva-o para ser quebrado, ou termine com o mantenedor acompanhando.
 
 O worktree de uma execução com `-p` não é apagado sozinho: depois do merge, `git worktree remove <caminho>`.

@@ -2,6 +2,14 @@
 
 Formato: uma seção por versão, a mais nova em cima. Major, minor e patch como em [Como o processo muda](processo/processo.md#como-o-processo-muda).
 
+## 2.6.0 (28/12/2026)
+
+Minor: limites padrão para a execução de um card sem acompanhamento.
+
+- Passo 11 e skill `conduzir-card`: 60 turnos e US$ 3 por card, com Sonnet e esforço médio, salvo adaptação do projeto. São valores iniciais, a calibrar com os 3 primeiros cards acompanhados.
+- Regras para plano com limite de uso (Pro, Max): um card por vez e no máximo um por janela de 5 horas, folga mínima no `/usage` e créditos de uso desligados.
+- Adaptação nos projetos: trocar a linha do passo 11 sobre execução sem acompanhamento em `docs/processos.md`.
+
 ## 2.5.0 (28/12/2026)
 
 Minor: três tipos de teste entram como padrão e dois como opcionais por módulo.
@@ -12,6 +20,7 @@ Minor: três tipos de teste entram como padrão e dois como opcionais por módul
 - **Propriedades e acessibilidade (opcionais por módulo):** a skill `design-doc` pergunta sobre cada um, com uma recomendação, e a decisão do mantenedor fica na seção "13. Testes". Os cards seguem o que estiver lá.
 - `cards-para-agentes`, `conduzir-card`, `revisor-de-card` e `revisor-de-portao` passam a pedir e a conferir esses testes.
 - Adaptação nos projetos: nos design docs que já existem, completar a seção de testes (autorização, mutação e os dois opcionais, com a decisão do mantenedor); incluir a segurança automática e a autorização por rota no escopo de fundação; copiar o modo `--mutacao` do `verificar.sh` e a linha dele no `AGENTS.md`.
+
 ## 2.4.0 (28/12/2026)
 
 Minor: cada agente e skill que implementa ou revisa tem modelo definido.
