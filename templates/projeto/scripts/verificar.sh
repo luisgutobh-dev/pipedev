@@ -2,7 +2,7 @@
 # Verificação do projeto num comando só.
 #   scripts/verificar.sh          rápida: tipos, lint, fitness functions e testes sem container
 #   scripts/verificar.sh --tudo   completa: a rápida mais integração, contrato e E2E (a mesma do CI)
-#   scripts/verificar.sh --mutacao <arquivos>   só a mutação, nos arquivos de domínio do núcleo; é lenta e tem job próprio no CI
+#   scripts/verificar.sh --mutacao <arquivos>   só a mutação, nos arquivos de domínio do núcleo; é lenta: uma vez no fim do card e no CI agendado
 # Preencha com os comandos do projeto. A rápida roda sempre que o Claude tenta encerrar: mantenha em segundos.
 set -euo pipefail
 cd "$(dirname "$0")/.."
