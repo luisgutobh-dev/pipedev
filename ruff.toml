@@ -1,0 +1,7 @@
+# O hook aceita Python 3.6 ou mais novo; 3.7 é o mínimo que o Ruff conhece.
+target-version = "py37"
+
+[lint]
+# Lista fixa, para o CI não mudar de regra quando o padrão do Ruff mudar:
+# erros (E4, E7, E9, F), armadilhas comuns (B) e ordem dos imports (I).
+select = ["E4", "E7", "E9", "F", "B", "I"]

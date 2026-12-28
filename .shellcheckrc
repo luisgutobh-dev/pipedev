@@ -1,0 +1,3 @@
+# O modelo templates/projeto/scripts/verificar.sh sai com erro de propósito até
+# ser preenchido, e o resto dele parece código inalcançável.
+disable=SC2317

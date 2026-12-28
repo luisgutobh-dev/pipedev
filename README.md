@@ -74,11 +74,13 @@ Para conferir arquivos inteiros: `python3 scripts/verificar_dados_sensiveis.py -
 ## Conferir este repositório
 
 ```sh
+pipx run ruff==0.17.8 check .
+git ls-files -z '*.sh' | xargs -0 pipx run --spec shellcheck-py==0.12.0.1 shellcheck
 python3 -m unittest discover -s tests
 claude plugin validate .
 ```
 
-O CI roda os dois em cada PR.
+O CI roda os quatro em cada PR. As regras do lint ficam em `ruff.toml` e `.shellcheckrc`.
 
 ## Mudar o processo
 
