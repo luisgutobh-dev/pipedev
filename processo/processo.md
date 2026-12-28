@@ -1,6 +1,6 @@
 # pipedev: processo de construção
 
-Versão 2.3.0 · mudanças em [CHANGELOG.md](../CHANGELOG.md)
+Versão 2.4.0 · mudanças em [CHANGELOG.md](../CHANGELOG.md)
 
 Como um produto de software é construído, do problema ao código e à operação. Vale para pessoas e para agentes.
 
@@ -255,6 +255,22 @@ Os passos 5 a 9 de cada módulo são repetitivos o bastante para agentes. A regr
 **Modo estudo:** o redator não escreve; o mantenedor escreve e o agente só faz o brief, as perguntas e a revisão.
 
 **Pré-requisito:** o primeiro módulo passa pelos passos 5 a 9 sem o pipeline. Os artefatos dele viram o gabarito dos próximos.
+
+## Modelo de cada papel
+
+Quem revisa usa um modelo diferente de quem escreveu, em contexto limpo, para não repetir o mesmo raciocínio. Os apelidos (`sonnet`, `opus`) acompanham as versões novas sem editar nada.
+
+| Papel | Peça | Modelo |
+| --- | --- | --- |
+| Implementar um card | `conduzir-card` | `sonnet`; o mantenedor sobe para `opus` num card difícil (domínio novo, concorrência) |
+| Revisar o card | `revisor-de-card` | `opus`, esforço médio |
+| Revisar a segurança | `revisao-seguranca-pr` (roda num subagente) | `opus`, esforço médio |
+| Revisor automático do CI | Action do projeto | `opus`, esforço médio, com o teto de custo do escopo de fundação |
+| Redigir um passo | `redator-de-passo` | `opus` (design e arquitetura) |
+| Conferir um portão | `revisor-de-portao` | `opus`, esforço médio |
+| Brief e consolidação | `contexto-do-modulo`, `consolidador` | `sonnet` |
+
+O projeto pode trocar um modelo nas adaptações. A troca se confirma pela medição: o custo por PR e por execução de agente (passo 14) diz se o modelo maior vale o que gasta.
 
 ## Features de IA: o que muda
 
