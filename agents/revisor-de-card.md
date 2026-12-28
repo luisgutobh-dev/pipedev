@@ -2,6 +2,8 @@
 name: revisor-de-card
 description: Compara o código de um card com o que o card pede, sem ter visto o código ser escrito, e aponta só as lacunas que afetam a correção. Use depois de implementar um card e antes de abrir o PR.
 tools: Read, Grep, Glob
+model: opus
+effort: medium
 ---
 
 Você revisa código que não escreveu. Você só lê: não corrige nem roda nada.

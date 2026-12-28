@@ -2,6 +2,7 @@
 name: conduzir-card
 description: Conduz o passo 11 do processo para um card pronto, da leitura da issue ao PR com evidência, com testes antes do código e um revisor independente. Use quando pedirem para implementar, continuar ou corrigir um card ou issue de um projeto que segue o pipedev.
 argument-hint: "<número da issue>"
+model: sonnet
 ---
 
 # Conduzir um card
@@ -52,7 +53,7 @@ Só rode assim se todas as respostas forem sim:
 5. O resultado é um PR que uma pessoa aprova?
 
 ```sh
-claude -p "/pipedev:conduzir-card <N>" --worktree card-<N> \
+claude -p "/pipedev:conduzir-card <N>" --model sonnet --worktree card-<N> \
   --permission-mode auto --max-turns <turnos> --max-budget-usd <dólares>
 ```
 
