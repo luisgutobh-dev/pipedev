@@ -16,6 +16,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Lint do Python (Ruff)
+        run: pipx run ruff==0.17.8 check .
+      - name: Lint do shell (ShellCheck)
+        run: git ls-files -z '*.sh' | xargs -0 pipx run --spec shellcheck-py==0.12.0.1 shellcheck
       - name: Testes do hook e das versões
         run: python3 -m unittest discover -s tests -v
       - name: Validar o plugin
