@@ -6,7 +6,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/verificar-dados-sensiveis.sh\""
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/verificar-dados-sensiveis.sh\"",
+            "onFailure": "block"
           }
         ]
       }

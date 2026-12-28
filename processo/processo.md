@@ -1,6 +1,6 @@
 # pipedev: processo de construção
 
-Versão 1.0.0 · mudanças em [CHANGELOG.md](../CHANGELOG.md)
+Versão 2.2.0 · mudanças em [CHANGELOG.md](../CHANGELOG.md)
 
 Como um produto de software é construído, do problema ao código e à operação. Vale para pessoas e para agentes.
 

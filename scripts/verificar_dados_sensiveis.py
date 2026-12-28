@@ -5,7 +5,8 @@ Modos:
   hook do Claude Code (sem argumentos): lê o JSON do evento PreToolUse na
   entrada padrão. Write, Edit, MultiEdit e NotebookEdit: confere o texto novo.
   Bash com "git commit": confere as linhas adicionadas no que vai ser
-  commitado. Achou algo: sai com 2 e o Claude recebe o motivo.
+  commitado. Achou algo, ou não conseguiu conferir: sai com 2 e o Claude
+  recebe o motivo.
 
   --staged: confere as linhas adicionadas no stage do repositório atual.
   Serve de pre-commit do git para commits feitos por pessoas.
@@ -35,6 +36,13 @@ import unicodedata
 LISTA_PROJETO = os.path.join(".claude", "dados-sensiveis.local.txt")
 LISTA_USUARIO = os.path.join(os.path.expanduser("~"), ".claude", "dados-sensiveis.txt")
 VARIAVEL = "PIPEDEV_DADOS_SENSIVEIS"
+
+# Árvore vazia do git: base do diff quando o repositório ainda não tem commit.
+ARVORE_VAZIA = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
+
+
+class NaoConferido(Exception):
+    """O hook não conseguiu ler o que precisava conferir."""
 
 CPF = re.compile(r"(?<!\d)\d{3}\.\d{3}\.\d{3}-\d{2}(?!\d)")
 # Contínuo (13 a 19 dígitos) ou nos formatos impressos 4-4-4-4(+3) e 4-6-5 (Amex).
@@ -86,7 +94,7 @@ def fontes_da_lista(projeto):
         try:
             with open(caminho, encoding="utf-8") as f:
                 fontes.append(("lista local", f.read().splitlines()))
-        except OSError:
+        except (FileNotFoundError, NotADirectoryError):
             continue
     variavel = os.environ.get(VARIAVEL, "")
     if variavel.strip():
@@ -147,15 +155,40 @@ def dentro_do_projeto(caminho, projeto):
     return ".git" not in partes
 
 
-def linhas_adicionadas(projeto, base):
-    """Devolve {arquivo: texto adicionado} de um diff do git."""
+def git(pasta, *args):
+    """Roda o git e devolve a saída. Se falhar, levanta NaoConferido."""
     try:
-        saida = subprocess.run(
-            ["git", "-C", projeto, "diff", "-U0", "--no-color", "--no-ext-diff"] + base,
+        return subprocess.run(
+            ["git", "-C", pasta] + list(args),
             capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
         ).stdout
-    except (OSError, subprocess.CalledProcessError):
-        return {}
+    except (OSError, subprocess.CalledProcessError) as erro:
+        raise NaoConferido("git %s falhou em %s" % (args[0], pasta)) from erro
+
+
+def raiz_do_repositorio(*pastas):
+    """Raiz do primeiro repositório git entre as pastas dadas."""
+    for pasta in pastas:
+        if not pasta:
+            continue
+        try:
+            return git(pasta, "rev-parse", "--show-toplevel").strip()
+        except NaoConferido:
+            continue
+    raise NaoConferido("a pasta atual não é um repositório git; entre na pasta do repositório antes do commit")
+
+
+def tem_commit(repositorio):
+    try:
+        git(repositorio, "rev-parse", "--verify", "HEAD")
+        return True
+    except NaoConferido:
+        return False
+
+
+def linhas_adicionadas(projeto, base):
+    """Devolve {arquivo: texto adicionado} de um diff do git."""
+    saida = git(projeto, "diff", "-U0", "--no-color", "--no-ext-diff", *base)
     por_arquivo, atual = {}, None
     for linha in saida.splitlines():
         if linha.startswith("+++ "):
@@ -167,13 +200,7 @@ def linhas_adicionadas(projeto, base):
 
 def arquivos_novos(projeto):
     """Arquivos ainda não rastreados que um "git add" no mesmo comando incluiria."""
-    try:
-        saida = subprocess.run(
-            ["git", "-C", projeto, "ls-files", "--others", "--exclude-standard"],
-            capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
-        ).stdout
-    except (OSError, subprocess.CalledProcessError):
-        return {}
+    saida = git(projeto, "ls-files", "--others", "--exclude-standard")
     textos = {}
     for arquivo in saida.splitlines():
         if eh_lista(arquivo):
@@ -195,10 +222,7 @@ def relatar(achados_por_lugar):
 
 
 def modo_hook():
-    try:
-        evento = json.load(sys.stdin)
-    except ValueError:
-        return 0
+    evento = json.load(sys.stdin)
     projeto = os.environ.get("CLAUDE_PROJECT_DIR") or evento.get("cwd") or os.getcwd()
     ferramenta = evento.get("tool_name", "")
     entrada = evento.get("tool_input") or {}
@@ -222,10 +246,14 @@ def modo_hook():
             return 0
         tudo = re.search(r"\bcommit\b[^;&|]*(\s-[a-zA-Z]*a[a-zA-Z]*\b|\s--all\b)", comando)
         adiciona = re.search(r"\bgit\b[^;&|]*\badd\b", comando)
-        base = ["HEAD"] if (tudo or adiciona) else ["--cached"]
-        textos = linhas_adicionadas(projeto, base)
+        repositorio = raiz_do_repositorio(evento.get("cwd"), projeto)
+        if tudo or adiciona:
+            base = ["HEAD"] if tem_commit(repositorio) else [ARVORE_VAZIA]
+        else:
+            base = ["--cached"]
+        textos = linhas_adicionadas(repositorio, base)
         if adiciona:
-            textos.update(arquivos_novos(projeto))
+            textos.update(arquivos_novos(repositorio))
         for arquivo, texto in textos.items():
             achados = procurar(texto, regras)
             if achados:
@@ -272,7 +300,16 @@ def modo_arquivos(arquivos):
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--staged":
-        sys.exit(modo_staged())
+        try:
+            sys.exit(modo_staged())
+        except NaoConferido as erro:
+            print("Bloqueado: não deu para conferir os dados sensíveis (%s)." % erro, file=sys.stderr)
+            sys.exit(1)
     if len(sys.argv) > 1 and sys.argv[1] == "--arquivos":
         sys.exit(modo_arquivos(sys.argv[2:]))
-    sys.exit(modo_hook())
+    try:
+        sys.exit(modo_hook())
+    except Exception as erro:  # qualquer falha bloqueia: sem conferir, não passa
+        print("Bloqueado: o hook de dados sensíveis falhou e não conferiu nada (%s: %s)."
+              % (type(erro).__name__, erro), file=sys.stderr)
+        sys.exit(2)
