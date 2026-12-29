@@ -1,6 +1,6 @@
 # pipedev: processo de construção
 
-Versão 2.6.0 · mudanças em [CHANGELOG.md](../CHANGELOG.md)
+Versão 2.7.0 · mudanças em [CHANGELOG.md](../CHANGELOG.md)
 
 Como um produto de software é construído, do problema ao código e à operação. Vale para pessoas e para agentes.
 
@@ -201,6 +201,7 @@ As ferramentas de cada item são decididas por ADR no projeto.
 - **O quê:** cada escopo do pitch vira cards de fatia vertical, que servem de prompt para o agente: IDs de requisito, critérios Dado/Quando/Então, limite de camadas, o que não fazer, INVEST. Issues com label de contexto e de tipo e milestone da etapa.
 - **Skill:** `cards-para-agentes`.
 - **Saída:** quadro do projeto com as colunas Backlog → Pronto para o agente → Em andamento → Em revisão → Feito.
+- **Etiquetas de estado:** toda issue de card leva a etiqueta `card` e, conforme anda, uma de `pronto`, `em-andamento` ou `em-revisao`. O GitHub guarda a hora de cada troca, e é dela que saem o lead time e a vazão do passo 14. Feito é a issue fechada pelo merge; card abandonado é fechado como "not planned" e não conta.
 
 ### 11. Ciclo de cada card
 
@@ -217,7 +218,7 @@ Conduzido pela skill `conduzir-card`: uma sessão, uma branch e um worktree por 
    - **Plano com limite de uso (Pro, Max):** o `claude -p` gasta os mesmos limites da conta, e o valor em dólar é só uma estimativa a preço de API que serve de freio. Por isso: um card por vez e no máximo um por janela de 5 horas; começar só com menos de 50% da janela e menos de 70% da semana usados no `/usage`; créditos de uso desligados.
    - **Calibrar:** os 3 primeiros cards de um projeto rodam com o mantenedor acompanhando, e o consumo de cada um é anotado para ajustar os números.
 5. **Revisão de segurança** com a skill `revisao-seguranca-pr` em todo PR que cruza uma fronteira de confiança (rota nova, papel, dado pessoal, integração externa, chamada a LLM). Ela lê o modelo de ameaças do design doc; se o PR muda esse modelo, a atualização entra no mesmo PR.
-6. **Revisão humana** com a rubrica de review, e merge.
+6. **Revisão humana** com a rubrica de review, e merge. Antes do merge, o mantenedor preenche a linha "Minutos do mantenedor" do PR com o tempo que gastou revisando, testando e corrigindo.
 7. **Deploy** atrás de feature flag.
 8. **Consolidação:** as decisões do card atualizam ADRs, glossário, design doc e `CLAUDE.md`.
 
@@ -239,6 +240,17 @@ Conduzido pela skill `conduzir-card`: uma sessão, uma branch e um worktree por 
 
 - **Produto:** uso semanal, funil e retenção por módulo; métricas de sucesso do PRD do módulo.
 - **Engenharia:** DORA do repositório; custo em tokens por PR e por módulo.
+- **Fluxo dos cards:** `scripts/metricas_dos_cards.py dono/repo` calcula, pelas etiquetas de estado, sempre com a mediana:
+
+  | Métrica | De | Até |
+  | --- | --- | --- |
+  | Lead time | `pronto` | Issue fechada pelo merge |
+  | Tempo de execução | `em-andamento` | Issue fechada pelo merge |
+  | Tempo de revisão | `em-revisao` | Issue fechada pelo merge |
+  | Vazão (throughput) | Cards concluídos por semana | |
+  | Minutos do mantenedor | Soma da linha dos PRs do card | |
+
+  Não espera o fim do módulo: depois dos 3 primeiros cards, o ritmo medido substitui a hipótese do pitch e a conta do apetite é refeita. As métricas servem para calibrar o plano, não para cobrar pressa.
 - **Saída:** relatório de impacto de 1 página por módulo, um mês depois do lançamento.
 - **Portão:** o critério de parada do PRD do módulo decide. Módulo sem uso volta para o passo 1; módulo que cumpriu as métricas libera o próximo módulo no passo 5.
 

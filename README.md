@@ -27,6 +27,7 @@ O primeiro projeto que segue o processo é o [Ninho](https://github.com/luisguto
 | Subagente | `revisor-de-portao` | Confere o portão e a coerência entre documentos, sem ter escrito o artefato (só leitura) |
 | Subagente | `revisor-de-card` | Compara o diff com o card e aponta só o que afeta a correção (só leitura) |
 | Subagente | `consolidador` | Atualiza os documentos compartilhados e "Onde estamos" |
+| Script | `metricas_dos_cards.py` | Lead time, vazão e minutos do mantenedor por card, a partir das etiquetas das issues (só leitura) |
 | Hook | `verificar_dados_sensiveis.py` | Barra dado pessoal real antes de um arquivo ser escrito ou commitado |
 
 Todas as skills são chamadas com o prefixo do plugin, por exemplo `/pipedev:conduzir-modulo rotina`.

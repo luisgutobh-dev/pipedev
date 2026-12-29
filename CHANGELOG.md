@@ -2,6 +2,16 @@
 
 Formato: uma seção por versão, a mais nova em cima. Major, minor e patch como em [Como o processo muda](processo/processo.md#como-o-processo-muda).
 
+## 2.7.0 (28/12/2026)
+
+Minor: lead time e vazão dos cards, medidos pelo GitHub.
+
+- Passo 10 e skill `cards-para-agentes`: etiquetas `card`, `pronto`, `em-andamento` e `em-revisao` nas issues.
+- Passo 11 e skill `conduzir-card`: o agente troca a etiqueta ao começar e ao abrir o último PR, e deixa no PR a linha "Minutos do mantenedor", que o mantenedor preenche antes do merge.
+- Passo 14: definição de cada métrica, e o ritmo medido substitui a hipótese do pitch depois dos 3 primeiros cards.
+- Script novo `scripts/metricas_dos_cards.py`, só leitura, com testes.
+- Adaptação nos projetos: criar as quatro etiquetas no repositório.
+
 ## 2.6.0 (28/12/2026)
 
 Minor: limites padrão para a execução de um card sem acompanhamento.

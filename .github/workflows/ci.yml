@@ -20,7 +20,7 @@ jobs:
         run: pipx run ruff==0.17.8 check .
       - name: Lint do shell (ShellCheck)
         run: git ls-files -z '*.sh' | xargs -0 pipx run --spec shellcheck-py==0.12.0.1 shellcheck
-      - name: Testes do hook e das versões
+      - name: Testes do hook, das métricas e das versões
         run: python3 -m unittest discover -s tests -v
       - name: Validar o plugin
         run: npx -y @anthropic-ai/claude-code@2.1.358 plugin validate .
