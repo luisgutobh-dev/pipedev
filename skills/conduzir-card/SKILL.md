@@ -15,6 +15,7 @@ Você implementa **um** card e termina com um PR aberto. O merge, o deploy e qua
 2. Confira se o card está pronto: tem limite, cenários Dado/Quando/Então e "Não fazer", e o que está em "Depende de" já foi mesclado. Se faltar algo, diga o quê e pare.
 3. Confira se o projeto tem o comando de verificação (seção "Comandos" do `AGENTS.md`). Só um card de fundação pode começar sem ele.
 4. Trabalhe numa sessão nova, com uma branch e um worktree só deste card. Se a sessão já tem outro assunto, ou se está na branch principal, sugira ao mantenedor abrir `claude --worktree card-<N>`.
+5. Marque o começo: na issue, troque a etiqueta `pronto` por `em-andamento`. Se as etiquetas de estado não existirem no projeto, siga sem elas e diga isso no PR.
 
 ## 2. Construir
 
@@ -38,7 +39,10 @@ Um PR por card, ligado à issue com `Closes #N` (ou `Refs #N`, se o card ainda t
 - **evidência:** cada comando rodado e o fim da saída dele, o teste falhando antes e passando depois e, se houver tela, a captura. "Os testes passam" sem a saída não conta;
 - o resultado do `revisor-de-card` e o que foi feito com cada lacuna;
 - os documentos que o card muda (glossário, design doc, ADR), no mesmo PR;
-- o que ficou de fora e as perguntas abertas.
+- o que ficou de fora e as perguntas abertas;
+- a linha `Minutos do mantenedor:` vazia, para ele preencher antes do merge. Não a preencha por ele.
+
+Com o último PR do card aberto, troque na issue a etiqueta `em-andamento` por `em-revisao`. Se a revisão pedir mudança, a etiqueta fica como está.
 
 Pare aqui. Não faça merge, não ligue feature flag e não comece outro card.
 

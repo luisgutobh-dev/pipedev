@@ -66,7 +66,7 @@ Se o projeto já tiver template de issue ou de card, ele vale mais que este. Use
 4. Para cada card, preencha o template. Confira tamanho e INVEST; quebre o que passar.
 5. Ordene: fundação, walking skeleton, depois por incerteza (o mais arriscado cedo). Declare dependências.
 6. Conte os cards e compare com o apetite do pitch. Se não cabe, devolva o problema para o shaping em vez de espremer cards.
-7. Publique no lugar que o projeto usa (issues, quadro, arquivo em `docs/planejamento/`). Cada card vira um PR.
+7. Publique no lugar que o projeto usa (issues, quadro, arquivo em `docs/planejamento/`). Cada card vira um PR. Em issues do GitHub, ponha as etiquetas `card` e, quando o card estiver pronto para o agente, `pronto` (crie as que faltarem: `card`, `pronto`, `em-andamento`, `em-revisao`). Não ponha `pronto` num card que ainda tem pergunta aberta: o lead time começa a contar ali.
 
 ## 5. Template de card
 
