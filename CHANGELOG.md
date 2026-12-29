@@ -2,6 +2,13 @@
 
 Formato: uma seção por versão, a mais nova em cima. Major, minor e patch como em [Como o processo muda](processo/processo.md#como-o-processo-muda).
 
+## 2.7.1 (29/12/2026)
+
+Patch: o hook `Stop` do modelo segura o agente também quando a falha cita um arquivo que não existe.
+
+- Com a saída padrão vazia e "No such file" na saída de erro, o Claude Code conclui que o script do hook não existe e deixa o agente encerrar. O hook agora escreve também na saída padrão.
+- Adaptação nos projetos: quem já copiou `settings.trecho-fundacao.json` troca o comando do hook no `.claude/settings.json`.
+
 ## 2.7.0 (28/12/2026)
 
 Minor: lead time e vazão dos cards, medidos pelo GitHub.
